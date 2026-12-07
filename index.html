@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data Analytics Training in Accra, Ghana | Data With Dee</title>
+<title>The Data Diaries With Dee | Data &amp; AI Community &amp; Training in Accra, Ghana</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/IMAGES/favicon/android-chrome-192x192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/IMAGES/favicon/favicon-32x32.png">
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/IMAGES/favicon/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1b23e6">
-<meta name="description" content="Learn Excel, SQL, Python &amp; Power BI with Data With Dee. Practical data analytics training and dashboard support in Accra, Ghana.">
+<meta name="description" content="The Data Diaries With Dee is a data and AI learning community and training team in Accra, Ghana — offering Excel, SQL, Python, Power BI training, mentorship, and analytics support.">
 <link rel="canonical" href="https://thedatadiarieswithdee.com/">
 <meta name="msvalidate.01" content="AC636E3E0E80460A972C48AD6F8E666A" />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -201,6 +201,7 @@
   .nav-links > li:nth-child(5) { animation-delay: .35s }
   .nav-links > li:nth-child(6) { animation-delay: .40s }
   .nav-links > li:nth-child(7) { animation-delay: .45s }
+  .nav-links > li:nth-child(8) { animation-delay: .50s }
   @keyframes navItemIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 
   /* Sliding underline on hover + for the section currently on screen */
@@ -283,6 +284,7 @@
   .mobile-menu.open a:nth-child(5) { transition-delay: .21s } .mobile-menu.open a:nth-child(6) { transition-delay: .25s }
   .mobile-menu.open a:nth-child(7) { transition-delay: .29s } .mobile-menu.open a:nth-child(8) { transition-delay: .33s }
   .mobile-menu.open a:nth-child(9) { transition-delay: .37s } .mobile-menu.open a:nth-child(10) { transition-delay: .41s }
+  .mobile-menu.open a:nth-child(11) { transition-delay: .45s }
   .mobile-menu a.active { color: #60a5fa; }
   .mobile-menu { transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, top 0.3s ease; }
   nav.scrolled ~ .mobile-menu { top: 58px; }
@@ -622,6 +624,235 @@
     line-height: 1.85;
     font-weight: 300;
     margin-bottom: 16px;
+  }
+
+  /* ─── TEAM MEMBERS ───────────────────────── */
+  .team-section {
+    background: var(--navy);
+    padding: 100px 60px;
+    position: relative;
+    overflow: clip;
+    border-top: 1px solid var(--border-dark);
+  }
+  .team-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 12% 20%, rgba(37,99,235,0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 88% 85%, rgba(59,130,246,0.12) 0%, transparent 48%);
+    pointer-events: none;
+  }
+  .team-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .team-section .section-kicker { color: #93c5fd; }
+  .team-section .rule { background: #60a5fa; }
+  .team-section h2 { color: var(--white); }
+  .team-section .section-sub { color: rgba(255,255,255,0.58); max-width: 620px; }
+
+  .team-lead {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(37,99,235,0.18) 0%, rgba(15,32,68,0.85) 100%);
+    border: 1px solid rgba(96,165,250,0.32);
+    border-radius: 12px;
+    padding: 36px;
+    margin-bottom: 28px;
+  }
+  .team-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--accent), #1d4ed8);
+    border: 2px solid rgba(147,197,253,0.45);
+    display: grid;
+    place-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    flex-shrink: 0;
+    box-shadow: 0 12px 30px rgba(37,99,235,0.35);
+    overflow: hidden;
+  }
+  .team-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .team-lead-content { min-inline-size: 0; }
+  .team-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 100px;
+    background: rgba(37,99,235,0.28);
+    border: 1px solid rgba(147,197,253,0.35);
+    color: #93c5fd;
+    margin-bottom: 12px;
+  }
+  .team-badge.placeholder {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.16);
+    color: rgba(255,255,255,0.62);
+  }
+  .team-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .team-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #60a5fa;
+    margin-bottom: 14px;
+  }
+  .team-bio {
+    font-size: 14px;
+    color: rgba(255,255,255,0.68);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .team-tags {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .team-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.75);
+  }
+  .team-lead-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    margin-top: 20px;
+  }
+  .team-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(147,197,253,0.35);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .team-link:hover { color: var(--white); border-color: var(--white); }
+  .team-link:focus-visible { outline: 2px solid #60a5fa; outline-offset: 4px; border-radius: 2px; }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .team-card {
+    container-type: inline-size;
+    grid-row: span 4;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: subgrid;
+    gap: 12px;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 10px;
+    padding: 28px 24px;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  }
+  .team-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(96,165,250,0.35);
+  }
+  .team-card.is-placeholder {
+    border-style: dashed;
+    border-color: rgba(147,197,253,0.22);
+  }
+  .team-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .team-card .team-avatar {
+    width: 54px;
+    height: 54px;
+    font-size: 18px;
+    background: rgba(37,99,235,0.2);
+    border-color: rgba(96,165,250,0.3);
+    box-shadow: none;
+  }
+  .team-card .team-name { font-size: 19px; }
+  .team-card .team-role { margin-bottom: 0; }
+  .team-card .team-bio { font-size: 13px; color: rgba(255,255,255,0.58); }
+  .team-card-footer {
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .team-card-footer .team-tags { margin-top: 0; }
+  .team-placeholder-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(147,197,253,0.6);
+  }
+  .team-join-bar {
+    margin-top: 32px;
+    padding: 24px 28px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.09);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .team-join-bar p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .team-join-bar strong { color: var(--white); font-weight: 600; }
+  @container (max-width: 560px) {
+    .team-lead { grid-template-columns: 1fr; padding: 28px 22px; gap: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .team-card { transition: none !important; }
   }
 
   /* ─── SERVICES ───────────────────────────── */
@@ -1176,6 +1407,8 @@
     .stat + .stat { padding-left: 0; border-left: none; }
     .about { padding: 64px 20px; }
     .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .team-section { padding: 64px 20px; }
+    .team-lead { grid-template-columns: 1fr; padding: 28px 22px; gap: 20px; }
     .services { padding: 64px 20px; }
     .services-grid { grid-template-columns: 1fr; }
     .service-card.featured { grid-column: span 1; }
@@ -1206,6 +1439,7 @@
     .hero-stats { flex-direction: column; gap: 12px; }
     .stat { min-width: unset; }
     .about { padding: 52px 16px; }
+    .team-section { padding: 52px 16px; }
     .services { padding: 52px 16px; }
     .workshops { padding: 52px 16px; }
     .format-section { padding: 52px 16px; }
@@ -1864,12 +2098,13 @@
 <body>
 
 <!-- NAV -->
-<nav>
+<nav aria-label="Primary">
   <a href="#" class="nav-brand">Data <em>with</em> Dee</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#team">Team</a></li>
     <li><a href="#services">Services</a></li>
-    <li><a href="#training">Training</a></li>
+    <li><a href="#workshops">Training</a></li>
     <li><a href="#mentorship">Mentorship</a></li>
     <li><a href="#courses">Courses</a></li>
     <li class="nav-more">
@@ -1892,8 +2127,9 @@
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobile-menu">
   <a href="#about" class="mobile-link">About</a>
+  <a href="#team" class="mobile-link">Team</a>
   <a href="#services" class="mobile-link">Services</a>
-  <a href="#training" class="mobile-link">Training</a>
+  <a href="#workshops" class="mobile-link">Training</a>
   <a href="#mentorship" class="mobile-link">Mentorship</a>
   <a href="#speaking" class="mobile-link">Speaking</a>
   <a href="#gallery" class="mobile-link">Gallery</a>
@@ -1998,38 +2234,163 @@
   <div class="about-grid">
     <div class="about-visual">
       <div class="about-card">
-        <div class="about-card-name">Data With Dee</div>
-        <div class="about-card-title">Data Analyst, Educator, Trainer</div>
+        <div class="about-card-name">The Data Diaries With Dee</div>
+        <div class="about-card-title">Community · Training · Analytics Team</div>
         <div class="about-card-bio">
-          I help individuals and organisations transform the way they see and use data. From one-on-one freelance clients to corporate training programmes, my goal is simple: make data accessible, actionable, and impactful.
+          We are a community-driven data and AI learning team helping individuals and organisations transform the way they see and use data. Founded by Adeolu Deborah Boluwatife (&ldquo;Dee&rdquo;), our team of analysts, educators, and mentors makes data accessible, actionable, and impactful.
         </div>
         <div class="skill-tags">
           <span class="skill-tag">Excel</span>
           <span class="skill-tag">Python</span>
           <span class="skill-tag">SQL</span>
           <span class="skill-tag">Power BI</span>
-          <span class="skill-tag">Data Storytelling</span>
-          <span class="skill-tag">Corporate Training</span>
+          <span class="skill-tag">AI &amp; Cybersecurity</span>
+          <span class="skill-tag">Community &amp; Training</span>
         </div>
       </div>
     </div>
     <div class="about-text">
-      <div class="section-kicker">About</div>
+      <div class="section-kicker">About the Community</div>
       <div class="rule"></div>
-      <h2>Helping you speak the language of data</h2>
+      <h2>Helping communities and teams speak the language of data</h2>
       <p>
-        I am a data professional based in Accra, Ghana, with a passion for making data work for real people in real organisations. I work with professionals at every level, from those opening a spreadsheet for the first time to analysts looking to automate and scale their workflows.
+        The Data Diaries With Dee is a data and AI learning community based in Accra, Ghana, with a shared mission: making data skills work for real people in real organisations. We work with learners and professionals at every level, from complete beginners opening a spreadsheet for the first time to analysts automating and scaling their workflows.
       </p>
       <p>
-        Whether you need freelance data analysis support, personal coaching, or a full corporate training programme for your team, I bring the same approach: practical, tailored, and focused on outcomes you can use from day one.
+        Led by our founder and team lead Dee alongside our core team of facilitators, mentors, and builders, we deliver free monthly community sessions, structured mentorship cohorts, hands-on Emberlern courses, and tailored corporate training programmes.
       </p>
       <p>
-        I have trained teams across finance, healthcare, NGOs, logistics, and FMCG sectors, always using your actual data and real business challenges, not generic exercises.
+        Our team has trained professionals and organisations across finance, healthcare, NGOs, logistics, and FMCG sectors — always anchored in real datasets and real workplace challenges, not generic exercises.
       </p>
       <div class="cta-row" style="margin-top: 28px;">
-        <a href="#contact" class="btn-primary">Get in touch</a>
-        <a href="about-data-with-dee.html" class="btn-ghost">Full bio &amp; official details</a>
+        <a href="#team" class="btn-primary">Meet the team</a>
+        <a href="about-data-with-dee.html" class="btn-ghost" style="border-color:rgba(10,22,40,0.2);color:var(--navy);">Founder &amp; official details</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM MEMBERS -->
+<section class="team-section" id="team">
+  <div class="team-inner">
+    <div class="section-kicker">Team Members</div>
+    <div class="rule"></div>
+    <h2>The people powering the community</h2>
+    <p class="section-sub">The Data Diaries With Dee is built by a collaborative team of analysts, trainers, builders, and community organisers working together to bridge Africa's data and AI skills gap.</p>
+
+    <!-- Founder & Team Lead spotlight -->
+    <article class="team-lead">
+      <div class="team-avatar" aria-hidden="true">
+        <!-- To add a headshot photo later, replace the initials below with:
+             <img src="/IMAGES/team-dee.jpg" alt="Adeolu Deborah Boluwatife (Dee)"> -->
+        DD
+      </div>
+      <div class="team-lead-content">
+        <span class="team-badge">Founder &amp; Team Lead</span>
+        <h3 class="team-name">Adeolu Deborah Boluwatife (&ldquo;Dee&rdquo;)</h3>
+        <div class="team-role">Founder · Data Analyst, Educator &amp; Community Lead</div>
+        <p class="team-bio">
+          Founded The Data Diaries With Dee in February 2025 to make practical data, AI, and digital skills accessible across Ghana and Africa. Leads community strategy, corporate training delivery, partnerships, and mentorship direction alongside the core team.
+        </p>
+        <div class="team-tags">
+          <span class="team-tag">Strategy &amp; Leadership</span>
+          <span class="team-tag">Data Analytics</span>
+          <span class="team-tag">Corporate Training</span>
+          <span class="team-tag">Public Speaking</span>
+        </div>
+        <div class="team-lead-footer">
+          <a href="https://www.linkedin.com/in/debbie-adeolu-boluwatife/" target="_blank" rel="noopener" class="team-link">LinkedIn Profile &rarr;</a>
+          <a href="about-data-with-dee.html" class="team-link">Full Founder Bio &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Core team members grid (replace placeholder cards with real team profiles) -->
+    <div class="team-grid">
+      <article class="team-card is-placeholder">
+        <div class="team-card-top">
+          <div class="team-avatar" aria-hidden="true">PT</div>
+          <span class="team-badge placeholder">Core Team</span>
+        </div>
+        <hgroup>
+          <h3 class="team-name">Team Member Name</h3>
+          <p class="team-role">Programs &amp; Training Lead</p>
+        </hgroup>
+        <p class="team-bio">Leads curriculum design, coordinates monthly live community sessions, and supports facilitators delivering hands-on Data, AI, and Cybersecurity training.</p>
+        <footer class="team-card-footer">
+          <div class="team-tags">
+            <span class="team-tag">Curriculum</span>
+            <span class="team-tag">Workshops</span>
+            <span class="team-tag">Facilitation</span>
+          </div>
+          <span class="team-placeholder-note">Profile slot · ready to update</span>
+        </footer>
+      </article>
+
+      <article class="team-card is-placeholder">
+        <div class="team-card-top">
+          <div class="team-avatar" aria-hidden="true">CO</div>
+          <span class="team-badge placeholder">Core Team</span>
+        </div>
+        <hgroup>
+          <h3 class="team-name">Team Member Name</h3>
+          <p class="team-role">Community &amp; Operations Lead</p>
+        </hgroup>
+        <p class="team-bio">Manages member onboarding, mentorship cohort matching, goal tracking, and day-to-day community operations across Accra and online cohorts.</p>
+        <footer class="team-card-footer">
+          <div class="team-tags">
+            <span class="team-tag">Community</span>
+            <span class="team-tag">Mentorship</span>
+            <span class="team-tag">Operations</span>
+          </div>
+          <span class="team-placeholder-note">Profile slot · ready to update</span>
+        </footer>
+      </article>
+
+      <article class="team-card is-placeholder">
+        <div class="team-card-top">
+          <div class="team-avatar" aria-hidden="true">TP</div>
+          <span class="team-badge placeholder">Core Team</span>
+        </div>
+        <hgroup>
+          <h3 class="team-name">Team Member Name</h3>
+          <p class="team-role">Technical &amp; Platform Lead</p>
+        </hgroup>
+        <p class="team-bio">Builds and maintains our web platforms, Emberlern course experience, learner progress tools, and community technical infrastructure.</p>
+        <footer class="team-card-footer">
+          <div class="team-tags">
+            <span class="team-tag">Web &amp; Platform</span>
+            <span class="team-tag">Emberlern</span>
+            <span class="team-tag">Engineering</span>
+          </div>
+          <span class="team-placeholder-note">Profile slot · ready to update</span>
+        </footer>
+      </article>
+
+      <article class="team-card is-placeholder">
+        <div class="team-card-top">
+          <div class="team-avatar" aria-hidden="true">MC</div>
+          <span class="team-badge placeholder">Core Team</span>
+        </div>
+        <hgroup>
+          <h3 class="team-name">Team Member Name</h3>
+          <p class="team-role">Media, Content &amp; Growth Lead</p>
+        </hgroup>
+        <p class="team-bio">Drives community storytelling, event graphics, educational content, and outreach across LinkedIn, YouTube, and partner networks.</p>
+        <footer class="team-card-footer">
+          <div class="team-tags">
+            <span class="team-tag">Storytelling</span>
+            <span class="team-tag">Design</span>
+            <span class="team-tag">Outreach</span>
+          </div>
+          <span class="team-placeholder-note">Profile slot · ready to update</span>
+        </footer>
+      </article>
+    </div>
+
+    <div class="team-join-bar">
+      <p><strong>Want to contribute to the community?</strong> We welcome volunteer facilitators, mentors, technical builders, and partner organisations.</p>
+      <a href="#contact" class="btn-primary">Join or collaborate with us</a>
     </div>
   </div>
 </section>
@@ -2039,38 +2400,38 @@
   <div class="services-inner">
     <div class="section-kicker">Services</div>
     <div class="rule"></div>
-    <h2>What I offer</h2>
-    <p class="section-sub">From freelance data projects to corporate training, I provide end-to-end data support for individuals and teams.</p>
+    <h2>What our team offers</h2>
+    <p class="section-sub">From analytics projects and dashboard support to coaching and corporate training, our team provides end-to-end data support for individuals, communities, and organisations.</p>
     <div class="services-grid">
 
       <div class="service-card featured">
         <div class="service-icon">
-          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
         </div>
-        <div class="service-tag">Freelance</div>
+        <div class="service-tag">Analytics &amp; Consulting</div>
         <div class="service-title">Data Analysis &amp; Dashboard Support</div>
-        <div class="service-desc">Need clean data, a clear report, or a Power BI dashboard you can actually use? I take on freelance data analysis projects for business owners and teams across Ghana, turning spreadsheets and raw numbers into dashboards and insights that support real decisions.</div>
-        <a href="#contact" class="service-link">Hire me for a project</a>
+        <div class="service-desc">Need clean data, a clear report, or a Power BI dashboard you can actually use? Our team takes on project-based data analysis for business owners and organisations across Ghana, turning spreadsheets and raw numbers into dashboards and insights that support real decisions.</div>
+        <a href="#contact" class="service-link">Start a project with us</a>
       </div>
 
       <div class="service-card">
         <div class="service-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
         </div>
         <div class="service-tag">One on one</div>
         <div class="service-title">Excel, SQL &amp; Python Coaching</div>
-        <div class="service-desc">Learn Excel, SQL, Python, or Power BI at your own pace through private, one-on-one sessions. Whether you are starting from zero or want to sharpen existing skills, I build a learning plan around your goals with direct, practical feedback.</div>
+        <div class="service-desc">Learn Excel, SQL, Python, or Power BI at your own pace through private, one-on-one sessions. Whether you are starting from zero or want to sharpen existing skills, our coaches build a learning plan around your goals with direct, practical feedback.</div>
         <a href="#contact" class="service-link">Book a coaching session</a>
         <a href="python-training-ghana.html" class="service-link" style="margin-left:14px;">Python for non-developers &rarr;</a>
       </div>
 
       <div class="service-card">
         <div class="service-icon">
-          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
         </div>
         <div class="service-tag">Corporate</div>
         <div class="service-title">Corporate Data Literacy Training</div>
-        <div class="service-desc">Give your team practical data skills they can use on Monday morning. I run corporate data literacy and dashboard training in Accra and online, using your organisation's real data so every session ties directly to your business.</div>
+        <div class="service-desc">Give your team practical data skills they can use on Monday morning. Our facilitators run corporate data literacy and dashboard training in Accra and online, using your organisation's real data so every session ties directly to your business.</div>
         <a href="#contact" class="service-link">Request a training proposal</a>
         <a href="corporate-data-training-ghana.html" class="service-link" style="margin-left:14px;">See full programme details &rarr;</a>
       </div>
@@ -2193,7 +2554,7 @@
           <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
         </div>
         <div class="fmt-name">On-site</div>
-        <div class="fmt-desc">I come to your office. Best for hands-on sessions and building team cohesion.</div>
+        <div class="fmt-desc">Our facilitators come to your office. Best for hands-on sessions and building team cohesion.</div>
       </div>
       <div class="fmt-card">
         <div class="fmt-icon">
@@ -2254,7 +2615,7 @@
           <div class="outcome-n">04</div>
           <div>
             <div class="outcome-title">Measurable return</div>
-            <div class="outcome-desc">Track your team's progress before and after. I provide assessments so you can see and report the growth.</div>
+            <div class="outcome-desc">Track your team's progress before and after. We provide assessments so you can see and report the growth.</div>
           </div>
         </div>
       </div>
@@ -2284,7 +2645,7 @@
     <div class="section-kicker">Speaking &amp; Events</div>
     <div class="rule"></div>
     <h2>On stages and in classrooms</h2>
-    <p class="section-sub">From international tech conferences to intensive training programmes, here is where Dee has been sharing data knowledge and empowering the next generation.</p>
+    <p class="section-sub">From international tech conferences to intensive community programmes, here is where our founder Dee and The Data Diaries With Dee team have been sharing data knowledge and empowering the next generation.</p>
 
     <!-- SPEAKING APPEARANCES -->
     <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;">Speaker appearances</div>
@@ -2549,8 +2910,8 @@
   <div class="gallery-inner reveal">
     <div class="section-kicker">In Action</div>
     <div class="rule"></div>
-    <h2>Speaking, teaching & leading</h2>
-    <p class="section-sub">A glimpse of Dee in the field — from conference stages and corporate classrooms to community programmes across Ghana and beyond.</p>
+    <h2>Speaking, teaching &amp; leading together</h2>
+    <p class="section-sub">A glimpse of our team and community in the field — from conference stages and corporate classrooms to mentorship cohorts and community programmes across Ghana and beyond.</p>
   </div>
 
   <div class="marquee-wrap">
@@ -2752,12 +3113,12 @@
         <div class="section-kicker">Get started</div>
         <div class="rule"></div>
         <h2>Let's work together</h2>
-        <p>Whether you need a freelance analyst, personal coaching, or a corporate training proposal, fill in the form and I will get back to you within 48 hours.</p>
+        <p>Whether you want to join our community, collaborate with our team, book personal coaching, or request a corporate training proposal, fill in the form and our team will get back to you within 48 hours.</p>
         <div class="steps">
           <div class="steps-label">What happens next</div>
           <div class="step">
             <div class="step-n">1</div>
-            <div class="step-text">I review your message and respond within 48 hours</div>
+            <div class="step-text">Our team reviews your message and responds within 48 hours</div>
           </div>
           <div class="step">
             <div class="step-n">2</div>
@@ -2765,48 +3126,49 @@
           </div>
           <div class="step">
             <div class="step-n">3</div>
-            <div class="step-text">I send a tailored proposal with scope, timeline, and pricing</div>
+            <div class="step-text">We send a tailored proposal with scope, timeline, and pricing</div>
           </div>
           <div class="step">
             <div class="step-n">4</div>
-            <div class="step-text">We agree and I get to work building your bespoke solution</div>
+            <div class="step-text">We agree and our team gets to work building your bespoke solution</div>
           </div>
         </div>
       </div>
 
       <div class="form-card">
-        <div class="form-title">Send me a message</div>
-        <div id="contact-success" class="form-feedback success">Message sent. I will be in touch within 48 hours.</div>
-        <div id="contact-error" class="form-feedback error">Something went wrong. Please try again or email me directly.</div>
+        <div class="form-title">Send our team a message</div>
+        <div id="contact-success" class="form-feedback success" role="status" aria-live="polite">Message sent. Our team will be in touch within 48 hours.</div>
+        <div id="contact-error" class="form-feedback error" role="alert">Something went wrong. Please try again or email us directly.</div>
         <form id="contact-form" action="https://formspree.io/f/xykownqg" method="POST">
           <div class="field field-row">
             <div>
               <label for="c-name">Your name</label>
-              <input id="c-name" type="text" name="name" placeholder="Full name" required>
+              <input id="c-name" type="text" name="name" autocomplete="name" placeholder="Full name" required>
             </div>
             <div>
               <label for="c-email">Email address</label>
-              <input id="c-email" type="email" name="email" placeholder="you@email.com" required>
+              <input id="c-email" type="email" name="email" autocomplete="email" placeholder="you@email.com" required>
             </div>
           </div>
           <div class="field field-row">
             <div>
               <label for="c-company">Company / Organisation</label>
-              <input id="c-company" type="text" name="company" placeholder="Optional">
+              <input id="c-company" type="text" name="company" autocomplete="organization" placeholder="Optional">
             </div>
             <div>
               <label for="c-phone">Phone number</label>
-              <input id="c-phone" type="tel" name="phone" placeholder="Optional">
+              <input id="c-phone" type="tel" name="phone" autocomplete="tel" placeholder="Optional">
             </div>
           </div>
           <div class="field">
             <label for="c-service">I am interested in</label>
             <select id="c-service" name="service">
               <option value="">Select a service</option>
-              <option>Freelance data analysis or project</option>
+              <option>Joining or volunteering with the community</option>
+              <option>Data analysis or dashboard project</option>
               <option>Personal coaching or one-on-one training</option>
               <option>Corporate team training</option>
-              <option>Speaking or consulting</option>
+              <option>Speaking, partnerships, or consulting</option>
               <option>Not sure, open to discussion</option>
             </select>
           </div>
@@ -2823,7 +3185,7 @@
             <input type="hidden" name="topics" id="c-topics">
           </div>
           <div class="field">
-            <label for="c-message">Tell me more</label>
+            <label for="c-message">Tell us more</label>
             <textarea id="c-message" name="message" placeholder="What are you trying to achieve? What challenges are you facing? Any timeline?"></textarea>
           </div>
           <button type="submit" id="c-submit" class="btn-submit">Send message</button>
@@ -2885,7 +3247,7 @@
   <div class="footer-grid">
     <div>
       <div class="footer-brand-name">Data <em>with</em> Dee</div>
-      <div class="footer-tagline">Data analyst, educator, and trainer helping professionals and organisations in Ghana and beyond make data work for them.</div>
+      <div class="footer-tagline">A data and AI learning community and training team based in Accra, Ghana — helping professionals, learners, and organisations make data work for them.</div>
       <div class="social-row">
         <!-- LinkedIn -->
         <a href="https://www.linkedin.com/in/debbie-adeolu-boluwatife/" target="_blank" rel="noopener" class="social-btn" title="LinkedIn">
@@ -2911,9 +3273,12 @@
     </div>
 
     <div>
-      <div class="footer-col-title">About</div>
+      <div class="footer-col-title">Community</div>
       <div class="footer-links">
-        <a href="#about">About Dee</a>
+        <a href="#about">About the Community</a>
+        <a href="#team">Team Members</a>
+        <a href="about-data-with-dee.html">Founder Bio</a>
+        <a href="#mentorship">Mentorship</a>
         <a href="#outcomes">Results</a>
         <a href="#speaking">Speaking</a>
         <a href="#gallery">Gallery</a>
@@ -2935,7 +3300,7 @@
   </div>
 
   <div class="footer-bottom">
-    <span class="footer-copy">© 2026 Data With Dee. All rights reserved. Accra, Ghana.</span>
+    <span class="footer-copy">© 2026 The Data Diaries With Dee. All rights reserved. Accra, Ghana.</span>
     <div class="footer-legal">
       <a href="#">Privacy Policy</a>
       <a href="#">Terms of Use</a>
