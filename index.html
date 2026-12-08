@@ -2045,20 +2045,6 @@
             <figcaption><strong>Absa ReadytoWork Panel</strong><span>Mentorship &amp; Impact</span></figcaption>
           </figure>
         </div>
-
-        <div class="hero-controls">
-          <div class="hero-dots" role="tablist" aria-label="Choose a hero highlight">
-            <button type="button" class="hero-dot is-active" data-slide="0" aria-label="Slide 1: Training Cohorts"></button>
-            <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2: Speaking &amp; Panels"></button>
-            <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3: Hands-On Workshops"></button>
-            <button type="button" class="hero-dot" data-slide="3" aria-label="Slide 4: AI &amp; Innovation"></button>
-            <button type="button" class="hero-dot" data-slide="4" aria-label="Slide 5: Mentorship &amp; Growth"></button>
-          </div>
-          <div class="hero-nav-btns">
-            <button type="button" class="hero-nav-btn" id="hero-prev" aria-label="Previous highlight">&#8592;</button>
-            <button type="button" class="hero-nav-btn" id="hero-next" aria-label="Next highlight">&#8594;</button>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -3822,8 +3808,10 @@ revealEls.forEach(el => revealObs.observe(el));
     timer = setInterval(function(){ if (!paused) goTo(current + 1); }, 4800);
   }
 
-  document.getElementById('hero-prev').addEventListener('click', function(){ goTo(current - 1); startTimer(); });
-  document.getElementById('hero-next').addEventListener('click', function(){ goTo(current + 1); startTimer(); });
+  var prevBtn = document.getElementById('hero-prev');
+  var nextBtn = document.getElementById('hero-next');
+  if (prevBtn) prevBtn.addEventListener('click', function(){ goTo(current - 1); startTimer(); });
+  if (nextBtn) nextBtn.addEventListener('click', function(){ goTo(current + 1); startTimer(); });
   dots.forEach(function(dot, i) {
     dot.addEventListener('click', function(){ goTo(i); startTimer(); });
   });
