@@ -1526,32 +1526,52 @@
     background: var(--brand); border-color: var(--brand); color: var(--white);
     box-shadow: 0 8px 20px rgba(27,35,230,0.22);
   }
+  .flyer-marquee-wrap {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding-block: 10px 16px;
+    mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 4%, black 96%, transparent 100%);
+  }
   .flyer-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px; max-width: var(--max-w); margin: 0 auto;
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    will-change: transform;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .flyer-grid {
+      animation: infinityStream 46s linear infinite;
+    }
+  }
+  .flyer-grid:hover,
+  .flyer-grid:focus-within {
+    animation-play-state: paused;
   }
   .flyer-card {
-    border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;
+    flex: 0 0 auto;
+    width: clamp(182px, 15.2vw, 212px);
+    border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
     background: var(--white); display: flex; flex-direction: column; cursor: pointer;
     box-shadow: var(--shadow-xs);
-    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s ease, border-color 0.25s ease;
   }
-  .flyer-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
-  .flyer-card[hidden] { display: none; }
+  .flyer-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: var(--shadow-md); border-color: var(--border-strong); z-index: 4; }
   .flyer-shot {
-    background: #0c1236; aspect-ratio: 4 / 3;
-    display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px;
+    background: #0c1236; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 6px;
   }
-  .flyer-shot img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 8px; }
-  .flyer-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .flyer-shot img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 7px; }
+  .flyer-body { padding: 12px 13px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .flyer-tag {
-    align-self: flex-start; font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+    align-self: flex-start; font-family: var(--font-mono); font-size: 9px; font-weight: 600;
     letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 4px 10px;
+    color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 3px 8px;
   }
-  .flyer-title { font-size: 16px; line-height: 1.35; font-weight: 700; color: var(--ink); }
-  .flyer-meta { font-size: 13px; color: var(--body); line-height: 1.5; margin-top: auto; }
-  .flyer-date { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--brand); }
+  .flyer-title { font-size: 13.5px; line-height: 1.3; font-weight: 700; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-clamp: 2; overflow: hidden; }
+  .flyer-meta { font-size: 11.5px; color: var(--body); line-height: 1.4; margin-top: auto; }
+  .flyer-date { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--brand); }
   .train-note { text-align: center; max-width: 680px; margin: 36px auto 0; color: var(--body); font-size: 15px; line-height: 1.7; }
   .train-note a { color: var(--brand); font-weight: 700; text-decoration: none; }
   .train-note a:hover { text-decoration: underline; }
@@ -2036,7 +2056,6 @@
       .team-card,
       .course-card,
       .service-card,
-      .flyer-card,
       .fmt-card,
       .outcome-item,
       .event-card,
@@ -2163,7 +2182,7 @@
   /* Respect reduced motion cleanly on motion-only properties without breaking color transitions */
   @media (prefers-reduced-motion: reduce) {
     .hero-left > *, .hero-dot.is-active::after { animation: none !important; }
-    .hero-slide, .gal-photo, .gal-photo img, .team-portrait img, .bento-card, .team-card, .course-card, .service-card, .flyer-card, .mentor-card, .testi-card {
+    .hero-slide, .gal-photo, .gal-photo img, .team-portrait img, .bento-card, .team-card, .course-card, .service-card, .mentor-card, .testi-card {
       transition-property: color, background-color, border-color, box-shadow !important;
     }
   }
@@ -2677,7 +2696,8 @@
   <h2>A year of training, run in public</h2>
   <p class="section-sub">Free, live, monthly sessions for a community bridging data analytics, cybersecurity and AI. Every flyer below is a session that actually ran, with a named speaker and a registration link — not a plan, a track record.</p>
 
-  <div class="flyer-grid" id="flyer-grid">
+  <div class="flyer-marquee-wrap">
+    <div class="flyer-grid" id="flyer-grid">
       <div class="flyer-card" data-pillar="cyber" onclick="openLightbox('t1')">
         <div class="flyer-shot"><img src="/IMAGES/training-01.jpg" alt="Securing Your Digital Love Life — The Data Diaries With Dee community session flyer" loading="lazy"></div>
         <div class="flyer-body">
@@ -2757,6 +2777,88 @@
           <div class="flyer-title">Agentic AI &amp; What It Means for Data Teams</div>
           <div class="flyer-meta"><span class="flyer-date">13 Jun 2026</span><br>Isaac Kofi Maafo, CEO, DigiTransact Ltd</div>
         </div>
+      </div>
+  <!-- Duplicate set for seamless infinity loop -->
+      <div class="flyer-card" data-pillar="cyber" onclick="openLightbox('t1')">
+        <div class="flyer-shot"><img src="/IMAGES/training-01.jpg" alt="Securing Your Digital Love Life — The Data Diaries With Dee community session flyer" loading="lazy"></div>
+        <div class="flyer-body">
+          <div class="flyer-tag">Cybersecurity</div>
+          <div class="flyer-title">Securing Your Digital Love Life</div>
+          <div class="flyer-meta"><span class="flyer-date">08 Feb 2025</span><br>Deborah Boluwatife &amp; Joy Tari-Bagshaw</div>
+        </div>
+      </div>
+      <div class="flyer-card" data-pillar="data" onclick="openLightbox('t2')">
+        <div class="flyer-shot"><img src="/IMAGES/training-02.jpg" alt="How Data Analytics Transforms Business Decisions — The Data Diaries With Dee community session flyer" loading="lazy"></div>
+        <div class="flyer-body">
+          <div class="flyer-tag">Data Analytics</div>
+          <div class="flyer-title">How Data Analytics Transforms Business Decisions</div>
+          <div class="flyer-meta"><span class="flyer-date">08 Mar 2025</span><br>Angelica Adjei-Kwarteng, Data Analyst</div>
+        </div>
+      </div>
+      <div class="flyer-card" data-pillar="panel" onclick="openLightbox('t3')">
+        <div class="flyer-shot"><img src="/IMAGES/training-03.jpg" alt="Ethical Challenges in AI, Data Analytics &amp; Cybersecurity — The Data Diaries With Dee community session flyer" loading="lazy"></div>
+        <div class="flyer-body">
+          <div class="flyer-tag">Panel</div>
+          <div class="flyer-title">Ethical Challenges in AI, Data Analytics &amp; Cybersecurity</div>
+          <div class="flyer-meta"><span class="flyer-date">05 Apr 2025</span><br>Panel — Dumevi Bright, Nathaniel Nash Bobbie, Yakubu Ama Dorcas, Bright Asani</div>
+        </div>
+      </div>
+      <div class="flyer-card" data-pillar="data" onclick="openLightbox('t4')">
+        <div class="flyer-shot"><img src="/IMAGES/training-04.jpg" alt="Building Dashboards for Impact — The Data Diaries With Dee community session flyer" loading="lazy"></div>
+        <div class="flyer-body">
+          <div class="flyer-tag">Data Analytics</div>
+          <div class="flyer-title">Building Dashboards for Impact</div>
+          <div class="flyer-meta"><span class="flyer-date">17 May 2025</span><br>Francisca Mailiana Zonky, The Tech Circle</div>
+        </div>
+      </div>
+      <div class="flyer-card" data-pillar="data" onclick="openLightbox('t5')">
+        <div class="flyer-shot"><img src="/IMAGES/training-05.jpg" alt="The Role of Data in Content Creation &amp; Journalism — The Data Diaries With Dee community session flyer" loading="lazy"></div>
+        <div class="flyer-body">
+          <div class="flyer-tag">Data Storytelling</div>
+          <div class="flyer-title">The Role of Data in Content Creation &amp; Journalism</div>
+          <div class="flyer-meta"><span class="flyer-date">17 May 2025</span><br>Vanessa Naa Okialey Vanderpuye</div>
+        </div>
+      </div>
+      <div class="flyer-card" data-pillar="ai" onclick="openLightbox('t6')">
+        <div class="flyer-shot"><img src="/IMAGES/training-06.jpg" alt="Using AI Responsibly in Data Analysis — The Data Diaries With Dee community session flyer" loading="lazy"></div>
+        <div class="flyer-body">
+          <div class="flyer-tag">AI</div>
+          <div class="flyer-title">Using AI Responsibly in Data Analysis</div>
+          <div class="flyer-meta"><span class="flyer-date">16 Aug 2025</span><br>Kelvin Awuku-Boateng, Data Scientist</div>
+        </div>
+      </div>
+      <div class="flyer-card" data-pillar="cyber" onclick="openLightbox('t7')">
+        <div class="flyer-shot"><img src="/IMAGES/training-07.jpg" alt="Think Before You Click — The Data Diaries With Dee community session flyer" loading="lazy"></div>
+        <div class="flyer-body">
+          <div class="flyer-tag">Cybersecurity</div>
+          <div class="flyer-title">Think Before You Click</div>
+          <div class="flyer-meta"><span class="flyer-date">25 Oct 2025</span><br>Alex Agyei, Cybersecurity Analyst</div>
+        </div>
+      </div>
+      <div class="flyer-card" data-pillar="ai" onclick="openLightbox('t8')">
+        <div class="flyer-shot"><img src="/IMAGES/training-08.jpg" alt="AI Agents Applied to Cloud Infrastructure Management — The Data Diaries With Dee community session flyer" loading="lazy"></div>
+        <div class="flyer-body">
+          <div class="flyer-tag">AI</div>
+          <div class="flyer-title">AI Agents Applied to Cloud Infrastructure Management</div>
+          <div class="flyer-meta"><span class="flyer-date">28 Mar 2026</span><br>Tarak, Co-founder, Infracodebase</div>
+        </div>
+      </div>
+      <div class="flyer-card" data-pillar="data" onclick="openLightbox('t9')">
+        <div class="flyer-shot"><img src="/IMAGES/training-09.jpg" alt="Data Modeling in the Age of AI — The Data Diaries With Dee community session flyer" loading="lazy"></div>
+        <div class="flyer-body">
+          <div class="flyer-tag">Data Analytics</div>
+          <div class="flyer-title">Data Modeling in the Age of AI</div>
+          <div class="flyer-meta"><span class="flyer-date">25 Apr 2026</span><br>Bright Asani, KFC Ghana</div>
+        </div>
+      </div>
+      <div class="flyer-card" data-pillar="ai" onclick="openLightbox('t10')">
+        <div class="flyer-shot"><img src="/IMAGES/training-10.jpg" alt="Agentic AI &amp; What It Means for Data Teams — The Data Diaries With Dee community session flyer" loading="lazy"></div>
+        <div class="flyer-body">
+          <div class="flyer-tag">AI</div>
+          <div class="flyer-title">Agentic AI &amp; What It Means for Data Teams</div>
+          <div class="flyer-meta"><span class="flyer-date">13 Jun 2026</span><br>Isaac Kofi Maafo, CEO, DigiTransact Ltd</div>
+        </div>
+      </div>
       </div>
   </div>
 
@@ -3814,13 +3916,16 @@ revealEls.forEach(el => revealObs.observe(el));
 
 </script>
 <script>
-/* Animated 3D dotted data-wave in the hero (pauses if prefers-reduced-motion) */
+/* Full-bleed animated ASCII wave field in the Hero (pauses if prefers-reduced-motion) */
 (function(){
   var canvas = document.getElementById('hero-wave');
   if (!canvas) return;
   var ctx = canvas.getContext('2d');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var mouse = { x: -9999, y: -9999 };
+  var cell = 15;
+  var chars = ' .·:-=+*#%@';
 
   function resize() {
     var rect = canvas.getBoundingClientRect();
@@ -3828,37 +3933,67 @@ revealEls.forEach(el => revealObs.observe(el));
     canvas.width = Math.max(1, Math.floor(w * dpr));
     canvas.height = Math.max(1, Math.floor(h * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.font = '600 12px "JetBrains Mono", ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
   }
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
-  var cols = 72, rows = 26;
+  var heroEl = canvas.closest('.hero');
+  if (heroEl && !reduced) {
+    heroEl.addEventListener('pointermove', function(e) {
+      var r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+    }, { passive: true });
+    heroEl.addEventListener('pointerleave', function() {
+      mouse.x = -9999; mouse.y = -9999;
+    });
+  }
+
   function draw(t) {
     ctx.clearRect(0, 0, w, h);
-    var time = t * 0.00055;
+    var time = t * 0.00085;
+    var cols = Math.ceil(w / cell) + 1;
+    var rows = Math.ceil(h / cell) + 1;
+
     for (var r = 0; r < rows; r++) {
-      var v = r / (rows - 1);
+      var y = r * cell + cell * 0.5;
+      var ny = r / rows;
       for (var c = 0; c < cols; c++) {
-        var u = c / (cols - 1);
-        // Sweeping diagonal rise from lower-left to mid-right
-        var baseY = h * (0.94 - u * 0.42) + (v - 0.5) * h * 0.34;
-        var wave1 = Math.sin(u * 6.2 + v * 2.4 - time * 2.0) * (18 + v * 16);
-        var wave2 = Math.cos(u * 3.8 - v * 3.2 + time * 1.4) * 14;
-        var x = u * (w + 60) - 30 + Math.sin(v * 3.1 + time) * 10;
-        var y = baseY + wave1 + wave2;
-        if (y < h * 0.14 || y > h + 20) continue;
+        var x = c * cell + cell * 0.5;
+        var nx = c / cols;
 
-        // Brighter crest near the center ridge of the wave
-        var ridge = 1 - Math.abs(v - 0.45) * 1.6;
-        var alpha = Math.max(0.06, Math.min(0.85, (0.14 + ridge * 0.65) * (0.35 + u * 0.75)));
-        var radius = Math.max(0.8, 0.9 + ridge * 1.55);
+        // Multi-layered flowing wave interference across the entire hero canvas
+        var f1 = Math.sin(nx * 6.5 - time * 1.4 + Math.cos(ny * 4.2 + time * 0.8));
+        var f2 = Math.cos(ny * 5.8 + nx * 3.4 - time * 1.1);
+        var f3 = Math.sin((nx + ny) * 8.0 - time * 1.9) * 0.45;
+        var val = (f1 + f2 + f3 + 2.45) / 4.9; // ~0..1
 
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
-        ctx.fillStyle = ridge > 0.55
-          ? 'rgba(219,234,254,' + alpha.toFixed(3) + ')'
-          : 'rgba(125,180,255,' + alpha.toFixed(3) + ')';
-        ctx.fill();
+        // Subtle interactive cursor ripple boost
+        var dx = x - mouse.x;
+        var dy = y - mouse.y;
+        var distSq = dx * dx + dy * dy;
+        if (distSq < 26000) {
+          var boost = (1 - Math.sqrt(distSq) / 162) * 0.55;
+          val = Math.min(1, val + boost);
+        }
+
+        var idx = Math.floor(val * (chars.length - 1));
+        if (idx <= 0) continue;
+        var ch = chars[idx];
+
+        // Keep slightly softer behind left headline for razor-sharp readability
+        var leftFade = nx < 0.48 ? 0.52 + nx * 0.75 : 1;
+        var alpha = (0.10 + val * 0.48) * leftFade;
+
+        ctx.fillStyle = val > 0.76
+          ? 'rgba(191,219,254,' + alpha.toFixed(3) + ')'
+          : (val > 0.52
+            ? 'rgba(96,165,250,' + alpha.toFixed(3) + ')'
+            : 'rgba(129,140,248,' + alpha.toFixed(3) + ')');
+        ctx.fillText(ch, x, y);
       }
     }
     if (!reduced) requestAnimationFrame(draw);
