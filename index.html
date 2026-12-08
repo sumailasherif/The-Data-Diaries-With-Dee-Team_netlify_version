@@ -1314,47 +1314,179 @@
   .ember-btn.ghost:hover { background: rgba(255,255,255,0.14); }
   .courses-note { margin-top: 20px; font-size: 13.5px; color: rgba(255,255,255,0.58); }
 
-  /* ─── SERVICES (#services · Crisp White) ───────────────── */
+  /* ─── SERVICES (#services · Dark Agency Showcase + Inverted Center Card) ─ */
   .services {
-    background: var(--white);
-    padding: var(--sec-pad) clamp(20px, 5vw, 60px);
-  }
-  .services-inner { max-width: var(--max-w); margin: 0 auto; }
-  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .service-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 32px;
-    display: flex; flex-direction: column;
-    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-  }
-  .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
-  .service-icon {
-    width: 48px; height: 48px; border-radius: 12px;
-    background: var(--white); border: 1px solid var(--border);
-    display: grid; place-items: center; margin-bottom: 20px;
-    box-shadow: var(--shadow-xs);
-  }
-  .service-icon svg { width: 22px; height: 22px; stroke: var(--brand); fill: none; stroke-width: 1.8; }
-  .service-tag { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); margin-bottom: 8px; }
-  .service-title { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 10px; line-height: 1.25; }
-  .service-desc { font-size: 14.5px; color: var(--body); line-height: 1.7; margin-bottom: 20px; flex: 1; }
-  .service-link {
-    font-size: 13.5px; font-weight: 600; color: var(--brand); text-decoration: none; display: inline-block;
-  }
-  .service-link:hover { text-decoration: underline; }
-  .service-card.featured {
-    background: linear-gradient(145deg, #070c2b 0%, #131c54 100%);
-    border-color: transparent;
+    background: #060e28;
+    padding: clamp(72px, 8vw, 108px) clamp(20px, 5vw, 60px);
+    position: relative;
+    overflow: hidden;
     color: var(--white);
   }
-  .service-card.featured .service-icon { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.16); }
-  .service-card.featured .service-icon svg { stroke: #a5b4fc; }
-  .service-card.featured .service-tag { color: #a5b4fc; }
+  .services::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 22px;
+    background: repeating-linear-gradient(
+      -55deg,
+      rgba(147,197,253,0.14) 0px,
+      rgba(147,197,253,0.14) 1px,
+      transparent 1px,
+      transparent 10px
+    );
+    pointer-events: none;
+  }
+  .services-inner { max-width: var(--max-w); margin: 0 auto; position: relative; z-index: 1; }
+  .services-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 44px;
+  }
+  .services-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 14px;
+  }
+  .services-eyebrow-mark {
+    display: inline-flex;
+    align-items: center;
+  }
+  .services-eyebrow-mark i {
+    display: block;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #60a5fa;
+  }
+  .services-eyebrow-mark i + i {
+    margin-left: -4px;
+    background: rgba(255,255,255,0.85);
+    clip-path: inset(0 0 0 38%);
+  }
+  .services-header h2 {
+    color: var(--white);
+    font-size: clamp(30px, 3.8vw, 48px);
+    line-height: 1.08;
+    margin-bottom: 0;
+    max-width: 540px;
+  }
+  .services-cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    color: #091334;
+    padding: 13px 24px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .services-cta-pill:hover { background: #e8f0ff; transform: translateY(-2px); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 22px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.26s cubic-bezier(0.22,1,0.36,1), border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(147,197,253,0.34);
+    box-shadow: 0 24px 56px rgba(0,0,0,0.38);
+  }
+  .service-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #0c173d;
+  }
+  .service-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+    filter: grayscale(100%) contrast(1.06);
+    transition: filter 0.45s ease, transform 0.5s cubic-bezier(0.22,1,0.36,1);
+  }
+  .service-card:hover .service-media img {
+    filter: grayscale(0%) contrast(1.02);
+    transform: scale(1.04);
+  }
+  .service-panel {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 15px;
+    padding: 22px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .service-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .service-desc {
+    font-size: 14px;
+    color: rgba(226,238,255,0.72);
+    line-height: 1.65;
+    flex: 1;
+  }
+  .service-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .service-link {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #60a5fa;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.18s, transform 0.18s;
+  }
+  .service-link:hover { color: #bfdbfe; transform: translateX(2px); }
+
+  /* Center Featured Highlight Card (Vibrant Electric Blue · Text Top -> Photo Bottom) */
+  .service-card.featured {
+    background: linear-gradient(155deg, #3b82f6 0%, #1b23e6 100%);
+    border-color: rgba(191,219,254,0.45);
+    box-shadow: 0 24px 60px rgba(27,35,230,0.42);
+  }
+  .service-card.featured .service-panel {
+    background: rgba(255,255,255,0.10);
+    border-color: rgba(255,255,255,0.18);
+  }
   .service-card.featured .service-title { color: var(--white); }
-  .service-card.featured .service-desc { color: rgba(255,255,255,0.76); }
-  .service-card.featured .service-link { color: #a5b4fc; }
+  .service-card.featured .service-desc { color: rgba(255,255,255,0.88); }
+  .service-card.featured .service-link { color: var(--white); }
+  .service-card.featured .service-link:hover { color: #dbeafe; }
 
   /* ─── COMMUNITY TRAINING (#workshops · Soft Surface) ───── */
   .workshops {
@@ -2518,44 +2650,61 @@
 <!-- SERVICES -->
 <section class="services" id="services">
   <div class="services-inner">
-    <div class="section-kicker">Services</div>
-    <div class="rule"></div>
-    <h2>What our team offers</h2>
-    <p class="section-sub">From analytics projects and dashboard support to coaching and corporate training, our team provides end-to-end data support for individuals, communities, and organisations.</p>
+    <div class="services-header">
+      <div>
+        <div class="services-eyebrow">
+          <span class="services-eyebrow-mark" aria-hidden="true"><i></i><i></i></span>
+          <span>Our Services</span>
+        </div>
+        <h2>Empower Your Team<br>with Our Expertise</h2>
+      </div>
+      <a href="#contact" class="services-cta-pill">Book a Discovery Call &rarr;</a>
+    </div>
+
     <div class="services-grid">
-
-      <div class="service-card featured">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <!-- Card 1: Photo Top -> Text Bottom -->
+      <article class="service-card">
+        <div class="service-media">
+          <img src="/IMAGES/gallery-8.jpg" alt="Data analytics consulting and dashboard presentation" loading="lazy">
         </div>
-        <div class="service-tag">Analytics &amp; Consulting</div>
-        <div class="service-title">Data Analysis &amp; Dashboard Support</div>
-        <div class="service-desc">Need clean data, a clear report, or a Power BI dashboard you can actually use? Our team takes on project-based data analysis for business owners and organisations across Ghana, turning spreadsheets and raw numbers into dashboards and insights that support real decisions.</div>
-        <a href="#contact" class="service-link">Start a project with us</a>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <div class="service-panel">
+          <h3 class="service-title">Data Analysis &amp; Dashboards</h3>
+          <p class="service-desc">Clean raw data, automate recurring reports, and ship Power BI dashboards that help leaders across Ghana make faster, clearer decisions.</p>
+          <div class="service-actions">
+            <a href="#contact" class="service-link">Learn more &rarr;</a>
+          </div>
         </div>
-        <div class="service-tag">One on one</div>
-        <div class="service-title">Excel, SQL &amp; Python Coaching</div>
-        <div class="service-desc">Learn Excel, SQL, Python, or Power BI at your own pace through private, one-on-one sessions. Whether you are starting from zero or want to sharpen existing skills, our coaches build a learning plan around your goals with direct, practical feedback.</div>
-        <a href="#contact" class="service-link">Book a coaching session</a>
-        <a href="python-training-ghana.html" class="service-link" style="margin-left:14px;">Python for non-developers &rarr;</a>
-      </div>
+      </article>
 
-      <div class="service-card">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <!-- Card 2 (Center Highlight): Text Top -> Photo Bottom -->
+      <article class="service-card featured">
+        <div class="service-panel">
+          <h3 class="service-title">Corporate Data Literacy Training</h3>
+          <p class="service-desc">Give your team practical data &amp; AI skills they use on Monday morning — delivered on-site in Accra or online using your organisation's real datasets.</p>
+          <div class="service-actions">
+            <a href="corporate-data-training-ghana.html" class="service-link">Learn more &rarr;</a>
+            <a href="#contact" class="service-link">Request proposal &rarr;</a>
+          </div>
         </div>
-        <div class="service-tag">Corporate</div>
-        <div class="service-title">Corporate Data Literacy Training</div>
-        <div class="service-desc">Give your team practical data skills they can use on Monday morning. Our facilitators run corporate data literacy and dashboard training in Accra and online, using your organisation's real data so every session ties directly to your business.</div>
-        <a href="#contact" class="service-link">Request a training proposal</a>
-        <a href="corporate-data-training-ghana.html" class="service-link" style="margin-left:14px;">See full programme details &rarr;</a>
-      </div>
+        <div class="service-media">
+          <img src="/IMAGES/gallery-1.jpg" alt="Graduating corporate and community data analytics cohort" loading="lazy">
+        </div>
+      </article>
 
+      <!-- Card 3: Photo Top -> Text Bottom -->
+      <article class="service-card">
+        <div class="service-media">
+          <img src="/IMAGES/gallery-11.jpg" alt="Hands-on Excel, SQL, and Python coaching session" loading="lazy">
+        </div>
+        <div class="service-panel">
+          <h3 class="service-title">Excel, SQL &amp; Python Coaching</h3>
+          <p class="service-desc">Private one-on-one and small-group coaching tailored to your current level — from opening your first spreadsheet to automating workflows with Python.</p>
+          <div class="service-actions">
+            <a href="python-training-ghana.html" class="service-link">Learn more &rarr;</a>
+            <a href="#contact" class="service-link">Book session &rarr;</a>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
