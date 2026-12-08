@@ -808,95 +808,149 @@
   }
   .bento-inner { max-width: var(--max-w); margin: 0 auto; }
 
-  /* Row 1: Editorial Mission Split + Africa Orbital Visual */
-  .mission-split {
+  /* Row 1: Editorial Vision & Story Bento (Top Split + Photo Card + Stacked Mission/Vision) */
+  .vision-header {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: clamp(28px, 4.5vw, 56px);
-    align-items: center;
-    margin-bottom: 44px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+    margin-bottom: clamp(28px, 3.5vw, 40px);
   }
-  .mission-copy h2 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(32px, 3.8vw, 48px);
-    font-weight: 600;
-    line-height: 1.12;
-    letter-spacing: -0.015em;
+  .vision-header-left h2 {
+    font-family: var(--font-sans);
+    font-size: clamp(30px, 3.6vw, 46px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
     color: var(--ink);
-    margin-bottom: 18px;
+    margin: 0 0 22px;
   }
-  .mission-copy p {
-    font-size: 16px;
-    line-height: 1.78;
-    color: var(--body);
-    margin-bottom: 18px;
-    max-width: 560px;
-  }
-  .mission-tags {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    flex-wrap: balance;
+  .vision-cta {
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
-    margin-top: 24px;
-  }
-  .mission-tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    padding: 6px 13px;
+    background: var(--brand);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 24px;
     border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--ink-2);
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 10px 24px -10px rgba(27, 35, 230, 0.55);
+  }
+  .vision-cta:hover {
+    background: #141bc2;
+    transform: translateY(-2px);
+  }
+  .vision-header-right p {
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: var(--body);
+    margin: 6px 0 0;
+    max-width: 480px;
   }
 
-  /* Africa Orbital Visual Card (inspired by Connect & Impact Africa pin) */
-  .mission-visual {
+  .vision-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    gap: 20px;
+    margin-bottom: 36px;
+    align-items: stretch;
+  }
+  .story-photo-card {
     position: relative;
     border-radius: 22px;
-    background: linear-gradient(145deg, #06133a 0%, #0d256b 55%, #16389c 100%);
-    padding: 36px 28px;
     overflow: hidden;
-    box-shadow: 0 24px 60px rgba(6,19,58,0.22);
+    min-height: 400px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 360px;
-    color: var(--white);
+    justify-content: flex-end;
+    background: #0b1640;
+    box-shadow: var(--shadow-md);
   }
-  .mission-visual::before {
-    content: '';
+  .story-photo-card img {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 65% 30%, rgba(96,165,250,0.28) 0%, transparent 62%);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    transition: transform 0.55s cubic-bezier(.2,.7,.2,1);
+  }
+  .story-photo-card:hover img { transform: scale(1.03); }
+  .story-photo-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6, 15, 46, 0.04) 30%, rgba(6, 15, 46, 0.55) 68%, rgba(6, 15, 46, 0.92) 100%);
     pointer-events: none;
   }
-  .africa-orbit-svg {
-    width: min(100%, 270px);
-    height: auto;
+  .story-photo-content {
     position: relative;
     z-index: 2;
-    filter: drop-shadow(0 10px 26px rgba(4,12,40,0.4));
+    padding: clamp(22px, 3vw, 32px);
+    color: var(--white);
   }
-  .orbit-ring-slow { transform-origin: 150px 150px; }
-  .orbit-ring-rev  { transform-origin: 150px 150px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .orbit-ring-slow { animation: orbitSpin 36s linear infinite; }
-    .orbit-ring-rev  { animation: orbitSpin 48s linear infinite reverse; }
+  .story-photo-content h3 {
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 700;
+    color: var(--white);
+    margin: 0 0 8px;
   }
-  @keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  .mission-visual-foot {
-    position: relative;
-    z-index: 2;
-    margin-top: 14px;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #bfdbfe;
-    text-align: center;
+  .story-photo-content p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0;
+    max-width: 520px;
+  }
+
+  .vision-stack {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+  }
+  .vision-tile {
+    border-radius: 22px;
+    padding: clamp(24px, 3vw, 34px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .vision-tile:hover { transform: translateY(-2px); }
+  .vision-tile.is-mission {
+    background: linear-gradient(145deg, #e7f0ff 0%, #d6e6ff 100%);
+    border: 1px solid #c2daff;
+  }
+  .vision-tile.is-mission h3 {
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 700;
+    color: #0b1640;
+    margin: 0 0 8px;
+  }
+  .vision-tile.is-mission p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #334155;
+    margin: 0;
+  }
+  .vision-tile.is-vision {
+    background: linear-gradient(145deg, #1b23e6 0%, #0f258a 100%);
+    color: var(--white);
+    box-shadow: 0 18px 40px -20px rgba(27, 35, 230, 0.55);
+  }
+  .vision-tile.is-vision h3 {
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 700;
+    color: var(--white);
+    margin: 0 0 8px;
+  }
+  .vision-tile.is-vision p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0;
   }
 
   /* Row 2: Clean Editorial Track Record Bar (Airy, High-Contrast Numbers) */
@@ -2233,7 +2287,9 @@
     .hero-proof-grid { grid-template-columns: 1fr; }
     .testimonials-layout { grid-template-columns: 1fr; }
     .testimonials-cards { grid-template-columns: 1fr; }
-    .mission-split { grid-template-columns: 1fr; }
+    .vision-header { grid-template-columns: 1fr; gap: 18px; }
+    .vision-bento { grid-template-columns: 1fr; }
+    .story-photo-card { min-height: 320px; }
     .track-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .track-stat { padding-left: 0; border-left: none; }
     .bento-card.span-6 { grid-column: span 12; }
@@ -2639,47 +2695,38 @@
 <!-- COMMUNITY MISSION & TRACK RECORD -->
 <section class="bento-about" id="about">
   <div class="bento-inner">
-    <!-- Row 1: Mission + Africa Orbital Visual -->
-    <div class="mission-split">
-      <div class="mission-copy">
-        <div class="section-kicker">Our Mission</div>
-        <h2>Making data, AI &amp; digital skills accessible across Africa</h2>
-        <p>
-          Founded by Adeolu Deborah Boluwatife (&ldquo;Dee&rdquo;) in February 2025 and powered by our core team of analysts, educators, mentors, and builders, The Data Diaries With Dee turns curiosity into practical workplace capability.
-        </p>
-        <p>
-          Based in Accra, Ghana and active online across Africa, we run free monthly live sessions, structured mentorship cohorts, hands-on Emberlern courses, and tailored corporate training programmes.
-        </p>
-        <ul class="mission-tags" aria-label="Core skill areas">
-          <li class="mission-tag">Excel &amp; Automation</li>
-          <li class="mission-tag">SQL</li>
-          <li class="mission-tag">Python</li>
-          <li class="mission-tag">Power BI</li>
-          <li class="mission-tag">AI for Operations</li>
-          <li class="mission-tag">Cybersecurity</li>
-        </ul>
+    <!-- Row 1: Editorial Story, Mission & Vision Bento -->
+    <div class="vision-header">
+      <div class="vision-header-left">
+        <h2>Empowering Africa&rsquo;s Data Future Together</h2>
+        <a href="#contact" class="vision-cta">Get Started</a>
       </div>
+      <div class="vision-header-right">
+        <p>
+          Based in Accra, Ghana and active online across Africa, we turn curiosity into practical workplace capability through free monthly live sessions, structured mentorship cohorts, self-paced courses, and tailored corporate training.
+        </p>
+      </div>
+    </div>
 
-      <div class="mission-visual" aria-label="Africa connected by orbital rings representing Data, AI, and Cybersecurity">
-        <svg class="africa-orbit-svg" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Connect and Impact Africa orbital mark">
-          <!-- Outer rotating orbital ring + accent nodes -->
-          <g class="orbit-ring-slow">
-            <circle cx="150" cy="150" r="118" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-dasharray="160 28 90 22"/>
-            <circle cx="240" cy="74" r="16" fill="#f59e0b"/>
-            <circle cx="54" cy="176" r="12" fill="#ef4444"/>
-            <circle cx="156" cy="268" r="9" fill="#ffffff"/>
-          </g>
-          <!-- Inner counter-rotating orbital ring -->
-          <g class="orbit-ring-rev">
-            <circle cx="150" cy="150" r="96" stroke="rgba(191,219,254,0.45)" stroke-width="1.4" stroke-dasharray="110 34 75 26"/>
-            <circle cx="90" cy="76" r="5" fill="#93c5fd"/>
-            <circle cx="222" cy="216" r="5" fill="#60a5fa"/>
-          </g>
-          <!-- Stylized crisp Africa silhouette + Madagascar -->
-          <path d="M126 88 L156 85 L178 96 L192 114 L203 132 L195 152 L187 170 L177 188 L167 210 L152 222 L141 214 L138 192 L133 174 L120 156 L104 146 L96 130 L103 108 L116 95 Z" fill="#ffffff"/>
-          <path d="M196 186 L203 182 L205 196 L199 205 L194 200 Z" fill="#ffffff"/>
-        </svg>
-        <div class="mission-visual-foot">Accra, Ghana &middot; Reaching Learners Across Africa</div>
+    <div class="vision-bento">
+      <article class="story-photo-card">
+        <img src="/IMAGES/gallery-1.jpg" alt="Graduates holding certificates with Adeolu Deborah Boluwatife at a STEMinist Data Analytics cohort" loading="lazy">
+        <div class="story-photo-scrim" aria-hidden="true"></div>
+        <div class="story-photo-content">
+          <h3>Our Story</h3>
+          <p>Founded by Adeolu Deborah Boluwatife (&ldquo;Dee&rdquo;) in February 2025, The Data Diaries with Dee brings together analysts, educators, and mentors to make Excel, SQL, Python, Power BI, and AI practical for everyday impact.</p>
+        </div>
+      </article>
+
+      <div class="vision-stack">
+        <article class="vision-tile is-mission">
+          <h3>Our Mission</h3>
+          <p>To deliver practical data, AI, and digital skills training that empowers learners, communities, and teams across Africa.</p>
+        </article>
+        <article class="vision-tile is-vision">
+          <h3>Our Vision</h3>
+          <p>To lead in data literacy and shape a smarter, more connected, insight-driven future across the continent.</p>
+        </article>
       </div>
     </div>
 
