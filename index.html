@@ -1999,103 +1999,217 @@
   .faq-item[open] summary::after { content: "−"; background: var(--brand); color: var(--white); }
   .faq-item p { margin-top: 12px; font-size: 15px; line-height: 1.7; color: var(--body); }
 
-  /* ─── CONTACT (#contact · Soft Surface) ────────────────── */
+  /* ─── CONTACT (#contact · Dark Split Card + Vibrant Brand Form) ─ */
   .contact {
-    background: var(--surface);
-    padding: var(--sec-pad) clamp(20px, 5vw, 60px);
-    border-top: 1px solid var(--border);
+    background: var(--white);
+    padding: clamp(64px, 7vw, 96px) clamp(20px, 5vw, 60px);
   }
   .contact-inner { max-width: var(--max-w); margin: 0 auto; }
-  .contact-grid { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 56px; align-items: start; }
-  .contact-left p { font-size: 15.5px; color: var(--body); line-height: 1.75; margin-bottom: 32px; }
-  .steps-label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); margin-bottom: 14px; }
-  .step { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--border); }
-  .step-n {
-    width: 30px; height: 30px; border-radius: 50%;
-    background: var(--brand-soft); color: var(--brand);
-    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
-    display: grid; place-items: center; flex-shrink: 0;
+  .contact-shell {
+    background: linear-gradient(145deg, #060d29 0%, #0b1642 100%);
+    border: 1px solid rgba(147,197,253,0.16);
+    border-radius: 28px;
+    padding: clamp(28px, 4.5vw, 52px);
+    box-shadow: 0 28px 72px rgba(6,13,41,0.22);
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(32px, 4.5vw, 56px);
+    align-items: center;
+    color: var(--white);
   }
-  .step-text { font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
+  .contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(59,130,246,0.18);
+    border: 1px solid rgba(147,197,253,0.34);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #bfdbfe;
+    margin-bottom: 18px;
+  }
+  .contact-left h2 {
+    color: var(--white);
+    font-size: clamp(30px, 3.6vw, 46px);
+    line-height: 1.08;
+    margin-bottom: 16px;
+  }
+  .contact-left > p {
+    font-size: 15.5px;
+    color: rgba(226,238,255,0.78);
+    line-height: 1.72;
+    margin-bottom: 30px;
+    max-width: 440px;
+  }
+  .contact-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: rgba(255,255,255,0.9);
+    font-size: 14.5px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .contact-info-item:hover { color: #93c5fd; }
+  .contact-info-icon {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.14);
+    display: grid; place-items: center;
+    color: #93c5fd;
+    flex-shrink: 0;
+  }
+  .contact-info-icon svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+  /* Vibrant Brand-Blue Form Panel (matching reference's accent form panel) */
   .form-card {
-    background: var(--white); border: 1px solid var(--border);
-    border-radius: var(--radius-lg); padding: 38px; box-shadow: var(--shadow-sm);
+    background: linear-gradient(155deg, #2563eb 0%, #1b23e6 100%);
+    border: 1px solid rgba(191,219,254,0.34);
+    border-radius: 22px;
+    padding: clamp(24px, 3.2vw, 34px);
+    box-shadow: 0 20px 50px rgba(27,35,230,0.38);
   }
-  .form-title { font-size: 22px; font-weight: 800; color: var(--ink); margin-bottom: 24px; letter-spacing: -0.02em; }
-  .form-feedback { display: none; padding: 12px 16px; font-size: 14px; font-weight: 500; border-radius: var(--radius-sm); margin-bottom: 18px; }
-  .form-feedback.success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; }
-  .form-feedback.error { background: #fff1f2; border: 1px solid #fecdd3; color: #be123c; }
-  .field { margin-bottom: 16px; }
-  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  label {
-    display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px;
+  .form-feedback { display: none; padding: 11px 14px; font-size: 13.5px; font-weight: 600; border-radius: 10px; margin-bottom: 16px; }
+  .form-feedback.success { background: #ecfdf5; color: #065f46; }
+  .form-feedback.error { background: #fff1f2; color: #be123c; }
+  .field { margin-bottom: 14px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-card label {
+    display: block; font-size: 12px; font-weight: 600;
+    color: rgba(255,255,255,0.92); margin-bottom: 6px;
   }
-  input, select, textarea {
-    width: 100%; background: var(--surface); border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm); padding: 11px 14px; color: var(--ink);
-    font-family: var(--font-sans); font-size: 14.5px; outline: none;
-    transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+  .form-card input, .form-card select, .form-card textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.14);
+    border: 1.5px solid rgba(255,255,255,0.22);
+    border-radius: 12px;
+    padding: 11px 14px;
+    color: var(--white);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.18s, background 0.18s;
   }
-  input:focus, select:focus, textarea:focus {
-    border-color: var(--brand); background: var(--white);
-    box-shadow: 0 0 0 4px rgba(27,35,230,0.10);
+  .form-card input::placeholder, .form-card textarea::placeholder { color: rgba(226,238,255,0.68); }
+  .form-card select option { color: var(--ink); background: var(--white); }
+  .form-card input:focus, .form-card select:focus, .form-card textarea:focus {
+    border-color: var(--white);
+    background: rgba(255,255,255,0.20);
   }
-  textarea { resize: vertical; min-height: 96px; }
-  .cb-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .form-card textarea { resize: vertical; min-height: 82px; }
+  .cb-group { display: flex; flex-wrap: wrap; gap: 7px; }
   .cb-pill {
     display: inline-flex; align-items: center; gap: 6px;
-    background: var(--surface); border: 1.5px solid var(--border); border-radius: 999px;
-    padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--ink-2);
-    cursor: pointer; user-select: none; margin-bottom: 0;
-    transition: border-color 0.18s, background 0.18s, color 0.18s;
+    background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,255,255,0.24);
+    border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600;
+    color: var(--white) !important; cursor: pointer; user-select: none; margin-bottom: 0;
+    transition: background 0.18s, border-color 0.18s;
   }
-  .cb-pill:hover { border-color: var(--brand); color: var(--brand); }
+  .cb-pill:hover { background: rgba(255,255,255,0.24); border-color: var(--white); }
   .cb-pill input[type="checkbox"] { display: none; }
   .btn-submit {
-    width: 100%; background: var(--brand); color: var(--white); border: none;
-    padding: 14px 24px; border-radius: 999px; font-family: var(--font-sans);
-    font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px;
-    box-shadow: 0 10px 26px rgba(27,35,230,0.24);
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--white); color: #091334; border: none;
+    padding: 11px 22px 11px 12px; border-radius: 999px;
+    font-family: var(--font-sans); font-size: 14px; font-weight: 700;
+    cursor: pointer; margin-top: 6px;
+    box-shadow: 0 10px 26px rgba(4,10,36,0.26);
     transition: background 0.2s, transform 0.2s;
   }
-  .btn-submit:hover { background: var(--brand-hover); transform: translateY(-1px); }
-  .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-submit:hover { background: #e8f0ff; transform: translateY(-1px); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-submit-ic {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #091334; color: var(--white);
+    display: grid; place-items: center;
+  }
+  .btn-submit-ic svg { width: 13px; height: 13px; fill: currentColor; }
 
-  /* ─── FOOTER ───────────────────────────────────────────── */
+  /* ─── FOOTER (Modern Dark Footer + Watermark) ──────────── */
   footer {
-    background: #05081f; color: rgba(255,255,255,0.68);
-    padding: 68px clamp(20px, 5vw, 60px) 36px;
+    background: #04081d;
+    background-image: radial-gradient(ellipse 60% 45% at 50% 0%, rgba(27,35,230,0.22) 0%, transparent 65%);
+    color: rgba(255,255,255,0.68);
+    padding: clamp(56px, 7vw, 84px) clamp(20px, 5vw, 60px) 32px;
     border-top: 1px solid rgba(255,255,255,0.08);
+    overflow: hidden;
   }
+  .footer-inner { max-width: var(--max-w); margin: 0 auto; }
   .footer-grid {
-    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 44px;
-    max-width: var(--max-w); margin: 0 auto 48px;
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr 1.15fr;
+    gap: 40px;
+    padding-bottom: 44px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
   }
-  .footer-brand-name { font-size: 20px; font-weight: 800; color: var(--white); margin-bottom: 10px; letter-spacing: -0.02em; }
+  .footer-brand-row {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none; margin-bottom: 14px;
+  }
+  .footer-brand-row img { width: 32px; height: 32px; border-radius: 8px; display: block; }
+  .footer-brand-name { font-size: 19px; font-weight: 800; color: var(--white); letter-spacing: -0.02em; margin: 0; }
   .footer-brand-name em { font-style: normal; color: var(--brand-tint); font-weight: 600; }
-  .footer-tagline { font-size: 14px; color: rgba(255,255,255,0.64); line-height: 1.7; margin-bottom: 20px; max-width: 280px; }
+  .footer-tagline { font-size: 14px; color: rgba(255,255,255,0.64); line-height: 1.7; margin-bottom: 16px; max-width: 300px; }
+  .footer-alliance-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 12px; border-radius: 999px;
+    background: rgba(52,211,153,0.10); border: 1px solid rgba(52,211,153,0.28);
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #6ee7b7; margin-bottom: 20px;
+  }
   .social-row { display: flex; gap: 10px; }
   .social-btn {
-    display: grid; place-items: center; width: 38px; height: 38px;
+    display: grid; place-items: center; width: 40px; height: 40px;
     border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
-    color: rgba(255,255,255,0.75); text-decoration: none;
-    transition: border-color 0.2s, color 0.2s, background 0.2s;
+    background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.8); text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s;
   }
-  .social-btn:hover { border-color: var(--brand-tint); color: var(--white); background: rgba(255,255,255,0.08); }
-  .social-btn svg { width: 16px; height: 16px; fill: currentColor; }
-  .footer-col-title { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.48); margin-bottom: 16px; }
+  .social-btn:hover { border-color: #60a5fa; color: var(--white); background: rgba(27,35,230,0.35); transform: translateY(-2px); }
+  .social-btn svg { width: 17px; height: 17px; fill: currentColor; }
+  .footer-col-title {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; color: #93c5fd; margin-bottom: 16px;
+  }
   .footer-links { display: flex; flex-direction: column; gap: 10px; }
-  .footer-links a { font-size: 14px; color: rgba(255,255,255,0.74); text-decoration: none; transition: color 0.18s; }
-  .footer-links a:hover { color: var(--white); }
+  .footer-links a {
+    font-size: 14px; color: rgba(255,255,255,0.72); text-decoration: none;
+    transition: color 0.18s, transform 0.18s; display: inline-block; width: fit-content;
+  }
+  .footer-links a:hover { color: var(--white); transform: translateX(3px); }
+  .footer-loc { font-size: 13px; color: rgba(255,255,255,0.48); margin-top: 6px; line-height: 1.5; }
+  .footer-watermark {
+    font-size: clamp(34px, 8.2vw, 118px); font-weight: 800; letter-spacing: -0.04em;
+    line-height: 0.95; text-align: center; padding: 26px 0 20px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    user-select: none; pointer-events: none;
+  }
   .footer-bottom {
-    max-width: var(--max-w); margin: 0 auto; padding-top: 24px;
-    border-top: 1px solid rgba(255,255,255,0.08);
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
   }
   .footer-copy { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.48); }
-  .footer-legal { display: flex; gap: 22px; }
-  .footer-legal a { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.48); text-decoration: none; }
+  .footer-legal { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .footer-legal a { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.52); text-decoration: none; transition: color 0.18s; }
   .footer-legal a:hover { color: var(--white); }
+  .footer-top-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16); color: rgba(255,255,255,0.82) !important;
+  }
+  .footer-top-btn:hover { border-color: #60a5fa; background: rgba(255,255,255,0.08); }
 
   /* ─── RESPONSIVE ───────────────────────────────────────── */
   @media (max-width: 960px) {
@@ -2122,7 +2236,7 @@
     .events-grid { grid-template-columns: 1fr; }
     .facilitated-row { grid-template-columns: 1fr; }
     .voices { grid-template-columns: 1fr; }
-    .contact-grid { grid-template-columns: 1fr; }
+    .contact-shell { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
     .tablist { justify-content: flex-start; }
   }
@@ -3669,35 +3783,28 @@
 
 <section class="contact" id="contact">
   <div class="contact-inner">
-    <div class="contact-grid">
+    <div class="contact-shell">
       <div class="contact-left">
-        <div class="section-kicker">Get started</div>
-        <div class="rule"></div>
-        <h2>Let's work together</h2>
-        <p>Whether you want to join our community, collaborate with our team, book personal coaching, or request a corporate training proposal, fill in the form and our team will get back to you within 48 hours.</p>
-        <div class="steps">
-          <div class="steps-label">What happens next</div>
-          <div class="step">
-            <div class="step-n">1</div>
-            <div class="step-text">Our team reviews your message and responds within 48 hours</div>
+        <div class="contact-pill">Start a Conversation</div>
+        <h2>Let's Build Your<br>Data Future</h2>
+        <p>Whether you want to join our community, volunteer with our team, book coaching, or request a corporate training proposal — reach out and we'll respond within 48 hours.</p>
+        <div class="contact-info-list">
+          <a href="tel:+233556272090" class="contact-info-item">
+            <span class="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <span>+233 55 627 2090</span>
+          </a>
+          <div class="contact-info-item">
+            <span class="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span>Accra, Ghana &middot; Online across Africa</span>
           </div>
-          <div class="step">
-            <div class="step-n">2</div>
-            <div class="step-text">A 30-minute discovery call to understand your specific needs</div>
-          </div>
-          <div class="step">
-            <div class="step-n">3</div>
-            <div class="step-text">We send a tailored proposal with scope, timeline, and pricing</div>
-          </div>
-          <div class="step">
-            <div class="step-n">4</div>
-            <div class="step-text">We agree and our team gets to work building your bespoke solution</div>
-          </div>
+          <a href="mailto:Thedatadiarieswithdee@gmail.com" class="contact-info-item">
+            <span class="contact-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+            <span>Thedatadiarieswithdee@gmail.com</span>
+          </a>
         </div>
       </div>
 
       <div class="form-card">
-        <div class="form-title">Send our team a message</div>
         <div id="contact-success" class="form-feedback success" role="status" aria-live="polite">Message sent. Our team will be in touch within 48 hours.</div>
         <div id="contact-error" class="form-feedback error" role="alert">Something went wrong. Please try again or email us directly.</div>
         <form id="contact-form" action="https://formspree.io/f/xykownqg" method="POST">
@@ -3722,7 +3829,7 @@
             </div>
           </div>
           <div class="field">
-            <label for="c-service">I am interested in</label>
+            <label for="c-service">Service or interest</label>
             <select id="c-service" name="service">
               <option value="">Select a service</option>
               <option>Joining or volunteering with the community</option>
@@ -3747,9 +3854,12 @@
           </div>
           <div class="field">
             <label for="c-message">Tell us more</label>
-            <textarea id="c-message" name="message" placeholder="What are you trying to achieve? What challenges are you facing? Any timeline?"></textarea>
+            <textarea id="c-message" name="message" placeholder="What are you trying to achieve? Any timeline?"></textarea>
           </div>
-          <button type="submit" id="c-submit" class="btn-submit">Send message</button>
+          <button type="submit" id="c-submit" class="btn-submit">
+            <span class="btn-submit-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></span>
+            <span>Submit</span>
+          </button>
         </form>
       </div>
     </div>
@@ -3758,68 +3868,75 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-grid">
-    <div>
-      <div class="footer-brand-name">DataDiaries<em>with</em>Dee</div>
-      <div class="footer-tagline">A data and AI learning community and training team based in Accra, Ghana — helping professionals, learners, and organisations make data work for them.</div>
-      <div class="social-row">
-        <!-- LinkedIn -->
-        <a href="https://www.linkedin.com/in/debbie-adeolu-boluwatife/" target="_blank" rel="noopener" class="social-btn" title="LinkedIn">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452H17.21v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.989V9h3.102v1.561h.046c.432-.817 1.489-1.679 3.066-1.679 3.28 0 3.883 2.159 3.883 4.968v6.602zM5.337 7.433a1.803 1.803 0 110-3.607 1.803 1.803 0 010 3.607zm1.578 13.019H3.76V9h3.155v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="footer-brand-row">
+          <img src="/IMAGES/favicon/android-chrome-192x192.png" alt="" width="32" height="32">
+          <span class="footer-brand-name">DataDiaries<em>with</em>Dee</span>
         </a>
-        <!-- YouTube -->
-        <a href="https://youtube.com/@thedatadiarieswithdee?si=Osoo4VTuQ0_00QPD" target="_blank" rel="noopener" class="social-btn" title="YouTube">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
+        <p class="footer-tagline">A data, AI, and cybersecurity learning community and training team based in Accra, Ghana — helping professionals, students, and organisations make data work.</p>
+        <div class="footer-alliance-badge">Kambria SIIA &middot; Impact Supporter</div>
+        <div class="social-row">
+          <a href="https://www.linkedin.com/in/debbie-adeolu-boluwatife/" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452H17.21v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.989V9h3.102v1.561h.046c.432-.817 1.489-1.679 3.066-1.679 3.28 0 3.883 2.159 3.883 4.968v6.602zM5.337 7.433a1.803 1.803 0 110-3.607 1.803 1.803 0 010 3.607zm1.578 13.019H3.76V9h3.155v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg>
+          </a>
+          <a href="https://youtube.com/@thedatadiarieswithdee?si=Osoo4VTuQ0_00QPD" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/adeolu_deborah" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Learn &amp; Services</div>
+        <div class="footer-links">
+          <a href="courses.html">Courses Overview</a>
+          <a href="emberlern.html">Emberlern Portal</a>
+          <a href="corporate-data-training-ghana.html">Corporate Training</a>
+          <a href="python-training-ghana.html">Python Coaching</a>
+          <a href="#services">Analytics &amp; Dashboards</a>
+          <a href="#workshops">Live Community Sessions</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Community</div>
+        <div class="footer-links">
+          <a href="#about">Our Mission</a>
+          <a href="#team">Meet Our Team</a>
+          <a href="#partners">Partners &amp; SIIA</a>
+          <a href="#mentorship">Mentorship</a>
+          <a href="#speaking">Speaking &amp; Events</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="faq.html">FAQ</a>
+          <a href="about-data-with-dee.html">Founder Bio</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a href="mailto:Thedatadiarieswithdee@gmail.com">Thedatadiarieswithdee@gmail.com</a>
+          <a href="tel:+233556272090">+233 55 627 2090</a>
+          <a href="#contact">Book a Discovery Call</a>
+          <a href="#contact">Volunteer or Partner</a>
+        </div>
+        <p class="footer-loc">Accra, Ghana &middot; Delivering on-site &amp; online across Africa.</p>
       </div>
     </div>
 
-    <div>
-      <div class="footer-col-title">Services</div>
-      <div class="footer-links">
-        <a href="#services">Freelance Projects</a>
-        <a href="#services">Personal Coaching</a>
-        <a href="#workshops">Corporate Training</a>
-        <a href="courses.html">Courses</a>
-        <a href="#workshops">Excel Workshops</a>
-        <a href="#workshops">Python for Business</a>
-      </div>
-    </div>
+    <div class="footer-watermark" aria-hidden="true">DataDiarieswithDee</div>
 
-    <div>
-      <div class="footer-col-title">Community</div>
-      <div class="footer-links">
-        <a href="#about">About the Community</a>
-        <a href="#team">Team Members</a>
-        <a href="about-data-with-dee.html">Founder Bio</a>
-        <a href="#mentorship">Mentorship</a>
-        <a href="#testimonials">Testimonials</a>
-        <a href="#outcomes">Results</a>
-        <a href="#speaking">Speaking</a>
-        <a href="#gallery">Gallery</a>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2026 DataDiarieswithDee. All rights reserved. Accra, Ghana.</span>
+      <div class="footer-legal">
         <a href="faq.html">FAQ</a>
-        <a href="https://youtube.com/@thedatadiarieswithdee?si=Osoo4VTuQ0_00QPD" target="_blank" rel="noopener">YouTube Channel</a>
-        <a href="https://www.linkedin.com/in/debbie-adeolu-boluwatife/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="about-data-with-dee.html">Official Details</a>
+        <a href="#" class="footer-top-btn">Back to top &uarr;</a>
       </div>
-    </div>
-
-    <div>
-      <div class="footer-col-title">Contact</div>
-      <div class="footer-links">
-        <a href="mailto:Thedatadiarieswithdee@gmail.com">Thedatadiarieswithdee@gmail.com</a>
-        <a href="tel:+233556272090">0556272090</a>
-        <a href="#contact">Send a message</a>
-        <a href="#contact">Book a call</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <span class="footer-copy">© 2026 The Data Diaries With Dee. All rights reserved. Accra, Ghana.</span>
-    <div class="footer-legal">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Use</a>
-      <a href="#">Cookie Policy</a>
     </div>
   </div>
 </footer>
@@ -3915,9 +4032,9 @@
   document.querySelectorAll('.cb-pill').forEach(pill => {
     const cb = pill.querySelector('input[type="checkbox"]');
     const update = () => {
-      pill.style.borderColor = cb.checked ? 'var(--accent)' : '';
-      pill.style.background = cb.checked ? 'var(--sky-light)' : '';
-      pill.style.color = cb.checked ? 'var(--accent)' : '';
+      pill.style.borderColor = cb.checked ? '#ffffff' : '';
+      pill.style.background = cb.checked ? '#ffffff' : '';
+      pill.style.color = cb.checked ? '#091334' : '';
     };
     cb.addEventListener('change', update);
   });
