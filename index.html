@@ -701,55 +701,186 @@
   .testi-wall-foot h3 { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
   .testi-wall-foot p { font-size: 13.5px; color: var(--body); line-height: 1.6; }
 
-  /* ─── COMMUNITY BENTO (#about) ─────────────────────────── */
+  /* ─── COMMUNITY MISSION & TRACK RECORD (#about) ────────── */
   .bento-about {
     padding: var(--sec-pad) clamp(20px, 5vw, 60px);
     background: var(--white);
   }
   .bento-inner { max-width: var(--max-w); margin: 0 auto; }
-  .bento-head { max-width: 700px; margin-bottom: 44px; }
-  .bento-head .section-sub { margin-bottom: 0; }
+
+  /* Row 1: Editorial Mission Split + Africa Orbital Visual */
+  .mission-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(28px, 4.5vw, 56px);
+    align-items: center;
+    margin-bottom: 44px;
+  }
+  .mission-copy h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(32px, 3.8vw, 48px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+  .mission-copy p {
+    font-size: 16px;
+    line-height: 1.78;
+    color: var(--body);
+    margin-bottom: 18px;
+    max-width: 560px;
+  }
+  .mission-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .mission-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+  }
+
+  /* Africa Orbital Visual Card (inspired by Connect & Impact Africa pin) */
+  .mission-visual {
+    position: relative;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #06133a 0%, #0d256b 55%, #16389c 100%);
+    padding: 36px 28px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(6,19,58,0.22);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 360px;
+    color: var(--white);
+  }
+  .mission-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 65% 30%, rgba(96,165,250,0.28) 0%, transparent 62%);
+    pointer-events: none;
+  }
+  .africa-orbit-svg {
+    width: min(100%, 270px);
+    height: auto;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 10px 26px rgba(4,12,40,0.4));
+  }
+  .orbit-ring-slow { transform-origin: 150px 150px; }
+  .orbit-ring-rev  { transform-origin: 150px 150px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit-ring-slow { animation: orbitSpin 36s linear infinite; }
+    .orbit-ring-rev  { animation: orbitSpin 48s linear infinite reverse; }
+  }
+  @keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .mission-visual-foot {
+    position: relative;
+    z-index: 2;
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #bfdbfe;
+    text-align: center;
+  }
+
+  /* Row 2: Clean Editorial Track Record Bar (Airy, High-Contrast Numbers) */
+  .track-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: clamp(28px, 3.5vw, 40px);
+    margin-bottom: 24px;
+  }
+  .track-strip-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 26px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .track-strip-top h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .track-strip-top p {
+    font-size: 14.5px;
+    color: var(--body);
+    max-width: 440px;
+    margin: 0;
+  }
+  .track-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .track-stat {
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid var(--border-strong);
+  }
+  .track-stat:first-child { padding-left: 0; border-left: none; }
+  .track-stat strong {
+    display: block;
+    font-size: clamp(30px, 3vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--brand);
+    margin-bottom: 6px;
+  }
+  .track-stat-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .track-stat-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Row 3: Two Supporting Pillar Cards */
   .bento-grid {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     gap: 20px;
   }
   .bento-card {
-    background: var(--surface);
+    background: var(--white);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    padding: 32px;
+    padding: 30px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
+    box-shadow: var(--shadow-xs);
     transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
   }
   .bento-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
-  .bento-card.span-7 { grid-column: span 7; }
-  .bento-card.span-5 { grid-column: span 5; }
   .bento-card.span-6 { grid-column: span 6; }
-  .bento-card.dark {
-    background: linear-gradient(145deg, #070c2b 0%, #10194e 100%);
-    border-color: rgba(165,171,255,0.20);
-    color: var(--white);
-    position: relative;
-    overflow: clip;
-  }
-  .bento-card.dark::after {
-    content: ''; position: absolute; top: -60px; right: -60px;
-    width: 220px; height: 220px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(27,35,230,0.45) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .bento-card.dark h3 { color: var(--white); }
-  .bento-card.dark p { color: rgba(255,255,255,0.78); }
-  .bento-card.accent {
-    background: linear-gradient(145deg, #1b23e6 0%, #1016a3 100%);
-    border-color: rgba(255,255,255,0.16);
-    color: var(--white);
-  }
-  .bento-card.accent h3 { color: var(--white); }
-  .bento-card.accent p { color: rgba(255,255,255,0.88); }
   .bento-kicker {
     font-family: var(--font-mono);
     font-size: 11px;
@@ -758,27 +889,8 @@
     text-transform: uppercase;
     color: var(--brand);
   }
-  .bento-card.dark .bento-kicker,
-  .bento-card.accent .bento-kicker { color: #c7ccff; }
-  .bento-card h3 { font-size: clamp(20px, 2vw, 24px); font-weight: 700; line-height: 1.25; }
-  .bento-card p { font-size: 15px; line-height: 1.7; color: var(--body); }
-  .bento-metrics {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: auto; padding-top: 8px;
-  }
-  .bento-metric {
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.18);
-    border-radius: var(--radius-sm);
-    padding: 14px 12px;
-  }
-  .bento-metric strong { display: block; font-size: 24px; font-weight: 800; color: var(--white); line-height: 1.1; margin-bottom: 3px; }
-  .bento-metric span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.84); }
-  .pillar-list { list-style: none; display: flex; flex-wrap: wrap; flex-wrap: balance; gap: 8px; margin-top: auto; }
-  .pillar-pill {
-    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
-    padding: 6px 12px; border-radius: 999px;
-    background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); color: #eef0ff;
-  }
+  .bento-card h3 { font-size: clamp(20px, 2vw, 23px); font-weight: 700; line-height: 1.25; color: var(--ink); }
+  .bento-card p { font-size: 14.5px; line-height: 1.7; color: var(--body); }
 
   /* ─── TEAM MEMBERS (#team · Editorial 3×2 Studio Format) ─ */
   .team-section {
@@ -1570,7 +1682,10 @@
     .hero-proof-grid { grid-template-columns: 1fr; }
     .testimonials-layout { grid-template-columns: 1fr; }
     .testimonials-cards { grid-template-columns: 1fr; }
-    .bento-card.span-7, .bento-card.span-5, .bento-card.span-6 { grid-column: span 12; }
+    .mission-split { grid-template-columns: 1fr; }
+    .track-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .track-stat { padding-left: 0; border-left: none; }
+    .bento-card.span-6 { grid-column: span 12; }
     .team-header-split { grid-template-columns: 1fr; gap: 24px; }
     .team-motto-col { border-left: none; border-top: 1px solid #cbc8c1; padding-left: 0; padding-top: 20px; }
     .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1589,7 +1704,7 @@
     .hero-stats { grid-template-columns: 1fr; }
     .team-grid { grid-template-columns: 1fr; }
     .team-values-grid { grid-template-columns: 1fr; }
-    .bento-metrics { grid-template-columns: 1fr; }
+    .track-metrics { grid-template-columns: 1fr; }
     .format-grid { grid-template-columns: 1fr; }
     .field-row { grid-template-columns: 1fr; }
     .form-card { padding: 24px 20px; }
@@ -1984,63 +2099,105 @@
   </div>
 </div>
 
-<!-- COMMUNITY BENTO (ABOUT + IMPACT + PILLARS) -->
+<!-- COMMUNITY MISSION & TRACK RECORD -->
 <section class="bento-about" id="about">
   <div class="bento-inner">
-    <div class="bento-head">
-      <div class="section-kicker">About the Community</div>
-      <div class="rule"></div>
-      <h2>A community built to turn curiosity into real data &amp; AI capability</h2>
-      <p class="section-sub">Based in Accra, Ghana and active online across Africa, The Data Diaries With Dee brings together analysts, educators, mentors, and learners to build practical skills that show up on Monday morning.</p>
+    <!-- Row 1: Mission + Africa Orbital Visual -->
+    <div class="mission-split">
+      <div class="mission-copy">
+        <div class="section-kicker">Our Mission</div>
+        <h2>Making data, AI &amp; digital skills accessible across Africa</h2>
+        <p>
+          Founded by Adeolu Deborah Boluwatife (&ldquo;Dee&rdquo;) in February 2025 and powered by our core team of analysts, educators, mentors, and builders, The Data Diaries With Dee turns curiosity into practical workplace capability.
+        </p>
+        <p>
+          Based in Accra, Ghana and active online across Africa, we run free monthly live sessions, structured mentorship cohorts, hands-on Emberlern courses, and tailored corporate training programmes.
+        </p>
+        <ul class="mission-tags" aria-label="Core skill areas">
+          <li class="mission-tag">Excel &amp; Automation</li>
+          <li class="mission-tag">SQL</li>
+          <li class="mission-tag">Python</li>
+          <li class="mission-tag">Power BI</li>
+          <li class="mission-tag">AI for Operations</li>
+          <li class="mission-tag">Cybersecurity</li>
+        </ul>
+      </div>
+
+      <div class="mission-visual" aria-label="Africa connected by orbital rings representing Data, AI, and Cybersecurity">
+        <svg class="africa-orbit-svg" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Connect and Impact Africa orbital mark">
+          <!-- Outer rotating orbital ring + accent nodes -->
+          <g class="orbit-ring-slow">
+            <circle cx="150" cy="150" r="118" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-dasharray="160 28 90 22"/>
+            <circle cx="240" cy="74" r="16" fill="#f59e0b"/>
+            <circle cx="54" cy="176" r="12" fill="#ef4444"/>
+            <circle cx="156" cy="268" r="9" fill="#ffffff"/>
+          </g>
+          <!-- Inner counter-rotating orbital ring -->
+          <g class="orbit-ring-rev">
+            <circle cx="150" cy="150" r="96" stroke="rgba(191,219,254,0.45)" stroke-width="1.4" stroke-dasharray="110 34 75 26"/>
+            <circle cx="90" cy="76" r="5" fill="#93c5fd"/>
+            <circle cx="222" cy="216" r="5" fill="#60a5fa"/>
+          </g>
+          <!-- Stylized crisp Africa silhouette + Madagascar -->
+          <path d="M126 88 L156 85 L178 96 L192 114 L203 132 L195 152 L187 170 L177 188 L167 210 L152 222 L141 214 L138 192 L133 174 L120 156 L104 146 L96 130 L103 108 L116 95 Z" fill="#ffffff"/>
+          <path d="M196 186 L203 182 L205 196 L199 205 L194 200 Z" fill="#ffffff"/>
+        </svg>
+        <div class="mission-visual-foot">Accra, Ghana &middot; Reaching Learners Across Africa</div>
+      </div>
     </div>
 
-    <div class="bento-grid">
-      <!-- Mission card -->
-      <article class="bento-card dark span-7">
-        <span class="bento-kicker">Our Mission</span>
-        <h3>Making data, AI &amp; digital skills accessible, practical, and community-powered</h3>
-        <p>Founded by Adeolu Deborah Boluwatife (&ldquo;Dee&rdquo;) in February 2025 and powered by our core team of facilitators, mentors, and builders, we run free monthly live sessions, structured mentorship cohorts, hands-on Emberlern courses, and tailored corporate training programmes.</p>
-        <ul class="pillar-list" aria-label="Core skill areas">
-          <li class="pillar-pill">Excel &amp; Automation</li>
-          <li class="pillar-pill">SQL</li>
-          <li class="pillar-pill">Python</li>
-          <li class="pillar-pill">Power BI</li>
-          <li class="pillar-pill">AI for Operations</li>
-          <li class="pillar-pill">Cybersecurity</li>
-        </ul>
-      </article>
-
-      <!-- Impact metrics card -->
-      <article class="bento-card accent span-5">
-        <span class="bento-kicker">Track Record</span>
-        <h3>Built in public, measured in outcomes</h3>
-        <p>Every session, cohort, and corporate workshop is anchored in real datasets and real workplace challenges — never generic exercises.</p>
-        <div class="bento-metrics">
-          <div class="bento-metric"><strong>50+</strong><span>Trained</span></div>
-          <div class="bento-metric"><strong>12 mo</strong><span>Unbroken</span></div>
-          <div class="bento-metric"><strong>15+</strong><span>Speakers</span></div>
+    <!-- Row 2: Clean Editorial Track Record -->
+    <div class="track-strip">
+      <div class="track-strip-top">
+        <div>
+          <div class="bento-kicker" style="margin-bottom:6px;">Track Record</div>
+          <h3>Built in public, measured in real outcomes</h3>
         </div>
-      </article>
+        <p>Every live session, mentorship cohort, and corporate workshop is anchored in real datasets and real workplace challenges — never generic exercises.</p>
+      </div>
+      <div class="track-metrics">
+        <div class="track-stat">
+          <strong>50+</strong>
+          <div class="track-stat-label">Professionals Trained</div>
+          <div class="track-stat-desc">Across finance, healthcare, NGOs, logistics &amp; FMCG</div>
+        </div>
+        <div class="track-stat">
+          <strong>12 mo</strong>
+          <div class="track-stat-label">Unbroken Live Sessions</div>
+          <div class="track-stat-desc">Free monthly LinkedIn Live training run in public</div>
+        </div>
+        <div class="track-stat">
+          <strong>15+</strong>
+          <div class="track-stat-label">Guest Speakers &amp; Mentors</div>
+          <div class="track-stat-desc">Working practitioners across Data, AI &amp; Cyber</div>
+        </div>
+        <div class="track-stat">
+          <strong>100%</strong>
+          <div class="track-stat-label">Hands-On &amp; Practical</div>
+          <div class="track-stat-desc">Real business workflows you apply on Monday morning</div>
+        </div>
+      </div>
+    </div>
 
-      <!-- 3 Pillars card -->
+    <!-- Row 3: Two Supporting Community Cards -->
+    <div class="bento-grid">
       <article class="bento-card span-6">
         <span class="bento-kicker">Three Community Pillars</span>
-        <h3>Data Analytics · AI · Cybersecurity</h3>
-        <p>We train across finance, healthcare, NGOs, logistics, and FMCG — equipping students, career switchers, and corporate teams with a shared language for modern data and AI work.</p>
+        <h3>Data Analytics &middot; AI &middot; Cybersecurity</h3>
+        <p>Equipping students, career switchers, and corporate teams with a shared language for modern analytics, practical AI operations, and digital safety.</p>
         <div class="cta-row" style="margin-top:auto;">
           <a href="#courses" class="btn-primary">Explore Emberlern</a>
-          <a href="#workshops" class="btn-ghost" >Past Sessions</a>
+          <a href="#workshops" class="btn-ghost">Past Sessions</a>
         </div>
       </article>
 
-      <!-- Roots & Team card -->
       <article class="bento-card span-6">
         <span class="bento-kicker">Accra &amp; Beyond</span>
         <h3>Led by our founder, powered by our team</h3>
         <p>Whether you are opening a spreadsheet for the first time, stepping into your first data role, or upskilling an entire organisation, our team builds a practical path around your goals.</p>
         <div class="cta-row" style="margin-top:auto;">
           <a href="#team" class="btn-primary">Meet the Team</a>
-          <a href="about-data-with-dee.html" class="btn-ghost" >Founder &amp; Official Details</a>
+          <a href="about-data-with-dee.html" class="btn-ghost">Founder &amp; Official Details</a>
         </div>
       </article>
     </div>
