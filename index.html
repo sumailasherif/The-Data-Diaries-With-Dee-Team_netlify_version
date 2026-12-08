@@ -1580,42 +1580,86 @@
   .fmt-name { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
   .fmt-desc { font-size: 14px; color: var(--body); line-height: 1.65; }
 
-  /* ─── OUTCOMES (#outcomes · Soft Surface) ──────────────── */
+  /* ─── OUTCOMES (#outcomes · Compact 4-Col Photo Cards) ─── */
   .outcomes {
-    padding: var(--sec-pad) clamp(20px, 5vw, 60px);
+    padding: clamp(64px, 7vw, 92px) clamp(20px, 5vw, 60px);
     background: var(--surface);
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
   }
-  .outcomes > * { max-width: var(--max-w); margin-inline: auto; }
-  .outcomes-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: start; }
-  .outcome-list { display: flex; flex-direction: column; gap: 14px; }
-  .outcome-item {
-    display: flex; gap: 18px; padding: 20px 22px;
-    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md);
-    align-items: flex-start; box-shadow: var(--shadow-xs);
+  .outcomes-inner { max-width: var(--max-w); margin: 0 auto; }
+  .outcomes-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 36px;
   }
-  .outcome-n {
-    font-family: var(--font-mono); font-size: 13px; font-weight: 700;
-    color: var(--brand); background: var(--brand-soft);
-    padding: 6px 10px; border-radius: 8px; flex-shrink: 0;
+  .outcomes-head .section-sub { margin-bottom: 0; max-width: 520px; }
+  .outcomes-sectors { max-width: 440px; }
+  .sectors-label {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
   }
-  .outcome-title { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
-  .outcome-desc { font-size: 14px; color: var(--body); line-height: 1.65; }
-  .quote-block {
-    background: linear-gradient(145deg, #070c2b 0%, #131c54 100%);
-    border-radius: var(--radius-md); padding: 36px; margin-bottom: 24px; color: var(--white);
-    box-shadow: var(--shadow-lg);
-  }
-  .quote-mark { font-size: 44px; font-weight: 800; color: var(--brand-tint); line-height: 0.7; margin-bottom: 14px; }
-  .quote-text { font-size: 18px; font-weight: 500; color: var(--white); line-height: 1.6; margin-bottom: 18px; }
-  .quote-attr { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: rgba(255,255,255,0.68); }
-  .sectors-label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-  .sector-pills { display: flex; gap: 8px; flex-wrap: wrap; flex-wrap: balance; }
+  .sector-pills { display: flex; gap: 7px; flex-wrap: wrap; }
   .sector-pill {
     background: var(--white); border: 1px solid var(--border); border-radius: 999px;
-    padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--ink-2);
+    padding: 5px 12px; font-size: 12px; font-weight: 600; color: var(--ink-2);
   }
+  .outcomes-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .outcome-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--shadow-xs);
+    transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .outcome-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+  }
+  .outcome-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0c173d;
+  }
+  .outcome-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+    filter: grayscale(100%) contrast(1.05);
+    transition: filter 0.45s ease, transform 0.5s cubic-bezier(0.22,1,0.36,1);
+  }
+  .outcome-card:hover .outcome-media img {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+  }
+  .outcome-badge {
+    position: absolute;
+    top: 10px; left: 10px;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    background: rgba(6,14,40,0.84); color: var(--white);
+    padding: 4px 9px; border-radius: 8px;
+    backdrop-filter: blur(6px);
+  }
+  .outcome-body { padding: 4px 8px 10px; }
+  .outcome-title { font-size: 16.5px; font-weight: 800; color: var(--ink); margin-bottom: 6px; line-height: 1.25; }
+  .outcome-desc { font-size: 13.5px; color: var(--body); line-height: 1.6; }
 
   /* ─── TABS (Speaking & Mentorship) ────────────────────── */
   .tabs-wrap { max-width: var(--max-w); margin: 28px auto 0; }
@@ -1931,7 +1975,7 @@
     .team-values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .services-grid { grid-template-columns: 1fr; }
     .format-grid { grid-template-columns: 1fr 1fr; }
-    .outcomes-grid { grid-template-columns: 1fr; }
+    .outcomes-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .events-grid { grid-template-columns: 1fr; }
     .facilitated-row { grid-template-columns: 1fr; }
     .voices { grid-template-columns: 1fr; }
@@ -1944,6 +1988,7 @@
     .team-grid { grid-template-columns: 1fr; }
     .team-values-grid { grid-template-columns: 1fr; }
     .track-metrics { grid-template-columns: 1fr; }
+    .outcomes-cards { grid-template-columns: 1fr; }
     .format-grid { grid-template-columns: 1fr; }
     .field-row { grid-template-columns: 1fr; }
     .form-card { padding: 24px 20px; }
@@ -2820,53 +2865,70 @@
 
 <!-- OUTCOMES -->
 <section class="outcomes" id="outcomes">
-  <div class="section-kicker">What your team gains</div>
-  <div class="rule"></div>
-  <h2>Skills they will use on Monday morning</h2>
-  <p class="section-sub">No theory for its own sake. Every session is built around real workplace tasks your team actually faces.</p>
-  <div class="outcomes-grid">
-    <div>
-      <div class="outcome-list">
-        <div class="outcome-item">
-          <div class="outcome-n">01</div>
-          <div>
-            <div class="outcome-title">Faster reporting</div>
-            <div class="outcome-desc">Cut the time your team spends on weekly and monthly reports by automating repetitive tasks in Excel and Python.</div>
-          </div>
-        </div>
-        <div class="outcome-item">
-          <div class="outcome-n">02</div>
-          <div>
-            <div class="outcome-title">Better decisions from data</div>
-            <div class="outcome-desc">Team members learn to ask better questions of their data and present findings clearly to management.</div>
-          </div>
-        </div>
-        <div class="outcome-item">
-          <div class="outcome-n">03</div>
-          <div>
-            <div class="outcome-title">Shared data language</div>
-            <div class="outcome-desc">When everyone understands data the same way, meetings are shorter and decisions are faster.</div>
-          </div>
-        </div>
-        <div class="outcome-item">
-          <div class="outcome-n">04</div>
-          <div>
-            <div class="outcome-title">Measurable return</div>
-            <div class="outcome-desc">Track your team's progress before and after. We provide assessments so you can see and report the growth.</div>
-          </div>
+  <div class="outcomes-inner">
+    <div class="outcomes-head">
+      <div>
+        <div class="section-kicker">What Your Team Gains</div>
+        <h2>Skills they will use on Monday morning</h2>
+        <p class="section-sub">No theory for its own sake — every session is anchored in real workplace tasks your team actually faces.</p>
+      </div>
+      <div class="outcomes-sectors">
+        <div class="sectors-label">Sectors trained</div>
+        <div class="sector-pills">
+          <span class="sector-pill">Finance &amp; Banking</span>
+          <span class="sector-pill">Healthcare</span>
+          <span class="sector-pill">FMCG</span>
+          <span class="sector-pill">NGOs</span>
+          <span class="sector-pill">Education</span>
+          <span class="sector-pill">Logistics</span>
         </div>
       </div>
     </div>
-    <div>
-      <div class="sectors-label">Sectors trained</div>
-      <div class="sector-pills">
-        <div class="sector-pill">Finance, Banking</div>
-        <div class="sector-pill">Healthcare</div>
-        <div class="sector-pill">FMCG</div>
-        <div class="sector-pill">NGOs</div>
-        <div class="sector-pill">Education</div>
-        <div class="sector-pill">Logistics</div>
-      </div>
+
+    <div class="outcomes-cards">
+      <article class="outcome-card">
+        <div class="outcome-media">
+          <img src="/IMAGES/gallery-1.jpg" alt="Cohort automating weekly reports" loading="lazy">
+          <span class="outcome-badge">01</span>
+        </div>
+        <div class="outcome-body">
+          <h3 class="outcome-title">Faster reporting</h3>
+          <p class="outcome-desc">Cut weekly and monthly reporting time by automating repetitive tasks in Excel and Python.</p>
+        </div>
+      </article>
+
+      <article class="outcome-card">
+        <div class="outcome-media">
+          <img src="/IMAGES/gallery-8.jpg" alt="Presenting data insights to leadership" loading="lazy">
+          <span class="outcome-badge">02</span>
+        </div>
+        <div class="outcome-body">
+          <h3 class="outcome-title">Better decisions</h3>
+          <p class="outcome-desc">Ask sharper questions of your data and present clear, actionable findings to management.</p>
+        </div>
+      </article>
+
+      <article class="outcome-card">
+        <div class="outcome-media">
+          <img src="/IMAGES/gallery-11.jpg" alt="Team building shared data literacy" loading="lazy">
+          <span class="outcome-badge">03</span>
+        </div>
+        <div class="outcome-body">
+          <h3 class="outcome-title">Shared data language</h3>
+          <p class="outcome-desc">When everyone reads metrics the same way, meetings get shorter and decisions move faster.</p>
+        </div>
+      </article>
+
+      <article class="outcome-card">
+        <div class="outcome-media">
+          <img src="/IMAGES/gallery-9.jpg" alt="Tracking measurable team growth and ROI" loading="lazy">
+          <span class="outcome-badge">04</span>
+        </div>
+        <div class="outcome-body">
+          <h3 class="outcome-title">Measurable return</h3>
+          <p class="outcome-desc">Pre- and post-training assessments let you track, verify, and report your team's real growth.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
