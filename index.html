@@ -1727,11 +1727,6 @@
     <div class="hero-inner">
       <div class="hero-left">
         <div class="hero-copy-stage" id="hero-copy-stage" aria-live="polite">
-          <div class="hero-slide-meta">
-            <span id="hero-slide-num">01 / 05</span>
-            <span class="sep" aria-hidden="true"></span>
-            <span id="hero-slide-kicker">Training Cohorts</span>
-          </div>
           <h1 id="hero-headline">Turning Raw Data<br>Into <em>Real Decisions</em></h1>
           <p class="hero-desc" id="hero-desc">
             A practical digital learning community and training team in Accra, Ghana — equipping professionals, students, and organisations across Africa with job-ready data, AI, and analytics skills.
@@ -3477,8 +3472,8 @@ revealEls.forEach(el => revealObs.observe(el));
     var d = copyData[nextIdx];
     copyStage.classList.add('is-switching');
     setTimeout(function(){
-      numEl.textContent = d.num;
-      kickerEl.innerHTML = d.kicker;
+      if (numEl) numEl.textContent = d.num;
+      if (kickerEl) kickerEl.innerHTML = d.kicker;
       h1El.innerHTML = d.headline;
       descEl.innerHTML = d.desc;
       cta1.innerHTML = d.cta1Text;
