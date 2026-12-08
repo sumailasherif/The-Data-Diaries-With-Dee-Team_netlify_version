@@ -369,8 +369,161 @@
     max-width: var(--max-w);
     width: 100%;
     margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(32px, 4.5vw, 64px);
   }
-  .hero-left { max-width: 600px; }
+  .hero-left { max-width: 560px; }
+  .hero-copy-stage {
+    transition: opacity 0.32s ease, transform 0.36s cubic-bezier(.2,.7,.2,1);
+  }
+  .hero-copy-stage.is-switching {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .hero-slide-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #93c5fd;
+  }
+  .hero-slide-meta span.sep { width: 22px; height: 1px; background: rgba(147,197,253,0.45); display: inline-block; }
+
+  /* Frameless swiping photo showcase (no laptop frame) */
+  .hero-stage {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hero-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 28px 70px rgba(3,8,28,0.55);
+    background: #071436;
+  }
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    transform: translateX(100%);
+    opacity: 0;
+    z-index: 1;
+    transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s ease;
+    will-change: transform, opacity;
+  }
+  .hero-slide.is-active {
+    transform: translateX(0);
+    opacity: 1;
+    z-index: 3;
+  }
+  .hero-slide.is-exiting {
+    transform: translateX(-100%);
+    opacity: 0.25;
+    z-index: 2;
+  }
+  .hero-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+  .hero-slide.fit-contain {
+    background: linear-gradient(135deg, #09173d, #132c70);
+  }
+  .hero-slide.fit-contain img {
+    object-fit: cover;
+    object-position: center;
+  }
+  .hero-slide::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 36%;
+    background: linear-gradient(to top, rgba(4,10,32,0.82) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .hero-slide figcaption {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 16px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .hero-slide figcaption span {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #bfdbfe;
+  }
+  .hero-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hero-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+  }
+  .hero-dot {
+    position: relative;
+    flex: 1;
+    height: 4px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.22);
+    cursor: pointer;
+    padding: 0;
+    overflow: hidden;
+  }
+  .hero-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--white);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .hero-dot.is-done::after { transform: scaleX(1); }
+  .hero-dot.is-active::after { animation: heroBarFill 4.8s linear forwards; }
+  .hero-stage.is-paused .hero-dot.is-active::after { animation-play-state: paused; }
+  @keyframes heroBarFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .hero-nav-btns { display: flex; gap: 6px; }
+  .hero-nav-btn {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.24);
+    background: rgba(5,17,51,0.55);
+    color: var(--white);
+    cursor: pointer;
+    display: grid; place-items: center;
+    font-size: 15px; line-height: 1;
+    transition: background 0.18s, border-color 0.18s;
+  }
+  .hero-nav-btn:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.55); }
   .hero-pill {
     display: inline-flex;
     align-items: center;
@@ -1412,6 +1565,8 @@
     .hamburger { display: flex; }
     .hero { grid-template-columns: 1fr; padding-top: 96px; min-height: auto; }
     .hero-left { justify-self: start; max-width: 100%; }
+    .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+    .hero-left { max-width: 100%; }
     .hero-proof-grid { grid-template-columns: 1fr; }
     .testimonials-layout { grid-template-columns: 1fr; }
     .testimonials-cards { grid-template-columns: 1fr; }
@@ -1571,13 +1726,59 @@
     <canvas class="hero-wave-canvas" id="hero-wave" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <div class="hero-left">
-        <h1>Turning Raw Data<br>Into <em>Real Decisions</em></h1>
-        <p class="hero-desc">
-          A practical digital learning community and training team in Accra, Ghana — equipping professionals, students, and organisations across Africa with real data, AI, and analytics skills.
-        </p>
+        <div class="hero-copy-stage" id="hero-copy-stage" aria-live="polite">
+          <div class="hero-slide-meta">
+            <span id="hero-slide-num">01 / 05</span>
+            <span class="sep" aria-hidden="true"></span>
+            <span id="hero-slide-kicker">Training Cohorts</span>
+          </div>
+          <h1 id="hero-headline">Turning Raw Data<br>Into <em>Real Decisions</em></h1>
+          <p class="hero-desc" id="hero-desc">
+            A practical digital learning community and training team in Accra, Ghana — equipping professionals, students, and organisations across Africa with job-ready data, AI, and analytics skills.
+          </p>
+        </div>
         <div class="cta-row">
-          <a href="#contact" class="btn-primary">Join the Community &rarr;</a>
-          <a href="#courses" class="btn-ghost">Explore Courses</a>
+          <a href="#contact" id="hero-cta-primary" class="btn-primary">Join the Community &rarr;</a>
+          <a href="#courses" id="hero-cta-secondary" class="btn-ghost">Explore Courses</a>
+        </div>
+      </div>
+
+      <div class="hero-stage" id="hero-stage" aria-label="Highlights of our community work">
+        <div class="hero-viewport" id="hero-viewport">
+          <figure class="hero-slide is-active" data-index="0">
+            <img src="/IMAGES/gallery-1.jpg" alt="Graduating cohort holding certificates at STEMinist Data Analytics Training">
+            <figcaption><strong>STEMinist Cohort Graduation</strong><span>Training</span></figcaption>
+          </figure>
+          <figure class="hero-slide" data-index="1">
+            <img src="/IMAGES/gallery-8.jpg" alt="Speaking on stage at a Google Developer Event in Accra" loading="lazy">
+            <figcaption><strong>Google Developer Event, Accra</strong><span>Speaking</span></figcaption>
+          </figure>
+          <figure class="hero-slide" data-index="2">
+            <img src="/IMAGES/gallery-11.jpg" alt="Hands-on classroom teaching session with young learners" loading="lazy">
+            <figcaption><strong>Hands-On Classroom Session</strong><span>Workshops</span></figcaption>
+          </figure>
+          <figure class="hero-slide" data-index="3">
+            <img src="/IMAGES/gallery-9.jpg" alt="AI4Startups Datathon 2025 at Academic City, Accra" loading="lazy">
+            <figcaption><strong>AI4Startups Datathon 2025</strong><span>AI &amp; Data</span></figcaption>
+          </figure>
+          <figure class="hero-slide fit-contain" data-index="4">
+            <img src="/IMAGES/gallery-13.jpg" alt="Absa ReadytoWork panel on Digital Skills for Entrepreneurs" loading="lazy">
+            <figcaption><strong>Absa ReadytoWork Panel</strong><span>Mentorship &amp; Impact</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="hero-controls">
+          <div class="hero-dots" role="tablist" aria-label="Choose a hero highlight">
+            <button type="button" class="hero-dot is-active" data-slide="0" aria-label="Slide 1: Training Cohorts"></button>
+            <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2: Speaking &amp; Panels"></button>
+            <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3: Hands-On Workshops"></button>
+            <button type="button" class="hero-dot" data-slide="3" aria-label="Slide 4: AI &amp; Innovation"></button>
+            <button type="button" class="hero-dot" data-slide="4" aria-label="Slide 5: Mentorship &amp; Growth"></button>
+          </div>
+          <div class="hero-nav-btns">
+            <button type="button" class="hero-nav-btn" id="hero-prev" aria-label="Previous highlight">&#8592;</button>
+            <button type="button" class="hero-nav-btn" id="hero-next" aria-label="Next highlight">&#8594;</button>
+          </div>
         </div>
       </div>
     </div>
@@ -3177,6 +3378,135 @@ revealEls.forEach(el => revealObs.observe(el));
     if (!reduced) requestAnimationFrame(draw);
   }
   draw(0);
+})();
+
+/* Synced frameless 5-image Hero Swipe Carousel + matching copy */
+(function(){
+  var stage = document.getElementById('hero-stage');
+  var slides = [...document.querySelectorAll('#hero-viewport .hero-slide')];
+  var dots = [...document.querySelectorAll('.hero-dot')];
+  var copyStage = document.getElementById('hero-copy-stage');
+  var numEl = document.getElementById('hero-slide-num');
+  var kickerEl = document.getElementById('hero-slide-kicker');
+  var h1El = document.getElementById('hero-headline');
+  var descEl = document.getElementById('hero-desc');
+  var cta1 = document.getElementById('hero-cta-primary');
+  var cta2 = document.getElementById('hero-cta-secondary');
+  if (!stage || !slides.length) return;
+
+  var copyData = [
+    {
+      num: '01 / 05',
+      kicker: 'Training Cohorts',
+      headline: 'Turning Raw Data<br>Into <em>Real Decisions</em>',
+      desc: 'A practical digital learning community and training team in Accra, Ghana — equipping professionals, students, and organisations across Africa with job-ready data, AI, and analytics skills.',
+      cta1Text: 'Join the Community →', cta1Href: '#contact',
+      cta2Text: 'Explore Courses', cta2Href: '#courses'
+    },
+    {
+      num: '02 / 05',
+      kicker: 'Speaking &amp; Stages',
+      headline: 'Leading Conversations<br>In <em>Data &amp; Tech</em>',
+      desc: 'From Google Developer stages and Microsoft Global Azure to pan-African panels, our founder and team share real-world data and AI career pathways.',
+      cta1Text: 'Speaking &amp; Events →', cta1Href: '#speaking',
+      cta2Text: 'Invite Our Team', cta2Href: '#contact'
+    },
+    {
+      num: '03 / 05',
+      kicker: 'Hands-On Workshops',
+      headline: 'Practical Training,<br><em>Zero Fluff</em>',
+      desc: 'Every workshop, bootcamp, and corporate session uses real workplace datasets — building lasting fluency in Excel, SQL, Python, Power BI, and AI.',
+      cta1Text: 'See Live Training →', cta1Href: '#workshops',
+      cta2Text: 'Corporate Training', cta2Href: '#services'
+    },
+    {
+      num: '04 / 05',
+      kicker: 'AI &amp; Innovation',
+      headline: 'Building Africa&rsquo;s<br><em>AI &amp; Data Future</em>',
+      desc: 'Through datathons, 12 unbroken months of free live sessions, and Emberlern courses, we bridge Africa&rsquo;s data, AI, and cybersecurity skills gap in public.',
+      cta1Text: 'Explore Emberlern →', cta1Href: '#courses',
+      cta2Text: 'About the Community', cta2Href: '#about'
+    },
+    {
+      num: '05 / 05',
+      kicker: 'Mentorship &amp; Growth',
+      headline: 'Mentorship That<br><em>Tracks Real Growth</em>',
+      desc: 'We match aspiring analysts and entrepreneurs with working practitioners, put goals on paper, and build accountability across data, operations, and leadership.',
+      cta1Text: 'Meet Our Mentors →', cta1Href: '#mentorship',
+      cta2Text: 'Meet the Team', cta2Href: '#team'
+    }
+  ];
+
+  var current = 0;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timer = null;
+  var paused = false;
+
+  function goTo(nextIdx) {
+    nextIdx = (nextIdx + slides.length) % slides.length;
+    if (nextIdx === current) return;
+    var prevSlide = slides[current];
+    var nextSlide = slides[nextIdx];
+
+    // Prepare incoming slide on the right without transition, then swipe in
+    nextSlide.style.transition = 'none';
+    nextSlide.classList.remove('is-exiting', 'is-active');
+    nextSlide.style.transform = 'translateX(100%)';
+    nextSlide.style.opacity = '0';
+    void nextSlide.offsetWidth;
+    nextSlide.style.transition = '';
+    nextSlide.style.transform = '';
+    nextSlide.style.opacity = '';
+
+    prevSlide.classList.remove('is-active');
+    prevSlide.classList.add('is-exiting');
+    nextSlide.classList.add('is-active');
+    setTimeout(function(){ prevSlide.classList.remove('is-exiting'); }, 720);
+
+    // Update progress bars
+    dots.forEach(function(dot, i) {
+      dot.classList.remove('is-active', 'is-done');
+      if (i < nextIdx) dot.classList.add('is-done');
+      else if (i === nextIdx) {
+        void dot.offsetWidth;
+        dot.classList.add('is-active');
+      }
+    });
+
+    // Smoothly swap left hero copy to match the active photo
+    var d = copyData[nextIdx];
+    copyStage.classList.add('is-switching');
+    setTimeout(function(){
+      numEl.textContent = d.num;
+      kickerEl.innerHTML = d.kicker;
+      h1El.innerHTML = d.headline;
+      descEl.innerHTML = d.desc;
+      cta1.innerHTML = d.cta1Text;
+      cta1.setAttribute('href', d.cta1Href);
+      cta2.innerHTML = d.cta2Text;
+      cta2.setAttribute('href', d.cta2Href);
+      copyStage.classList.remove('is-switching');
+    }, 200);
+
+    current = nextIdx;
+  }
+
+  function startTimer() {
+    if (reduced) return;
+    clearInterval(timer);
+    timer = setInterval(function(){ if (!paused) goTo(current + 1); }, 4800);
+  }
+
+  document.getElementById('hero-prev').addEventListener('click', function(){ goTo(current - 1); startTimer(); });
+  document.getElementById('hero-next').addEventListener('click', function(){ goTo(current + 1); startTimer(); });
+  dots.forEach(function(dot, i) {
+    dot.addEventListener('click', function(){ goTo(i); startTimer(); });
+  });
+
+  stage.addEventListener('mouseenter', function(){ paused = true; stage.classList.add('is-paused'); });
+  stage.addEventListener('mouseleave', function(){ paused = false; stage.classList.remove('is-paused'); });
+
+  startTimer();
 })();
 </script>
 </body>
