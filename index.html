@@ -731,23 +731,6 @@
     letter-spacing: -0.02em;
     color: var(--white);
   }
-  .siia-callout {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 14px;
-    border-radius: 999px;
-    background: rgba(27,35,230,0.22);
-    border: 1px solid rgba(147,197,253,0.34);
-    font-size: 12.5px;
-    color: #dbeafe;
-    line-height: 1.4;
-  }
-  .siia-callout .siia-dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: #34d399; box-shadow: 0 0 10px #34d399; flex-shrink: 0;
-  }
-  .siia-callout strong { color: var(--white); font-weight: 700; }
 
   .partners-marquee {
     position: relative;
@@ -1384,14 +1367,6 @@
   .courses-inner { max-width: var(--max-w); margin: 0 auto; text-align: center; position: relative; z-index: 1; }
   .courses-sec h2 { color: var(--white); max-width: 760px; margin-inline: auto; }
   .courses-sec .section-sub { color: rgba(255,255,255,0.74); margin-inline: auto; }
-  .ember-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(27,35,230,0.24); border: 1px solid rgba(165,171,255,0.34);
-    border-radius: 999px; padding: 7px 16px;
-    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase; color: #dbe0ff; margin-bottom: 18px;
-  }
-  .ember-badge span { width: 7px; height: 7px; border-radius: 50%; background: #60a5fa; box-shadow: 0 0 8px #60a5fa; }
   .course-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
     gap: 20px; margin-top: 40px; text-align: left;
@@ -2055,13 +2030,6 @@
   .footer-brand-row img { width: 32px; height: 32px; border-radius: 8px; display: block; }
   .footer-brand-name { font-size: 19px; font-weight: 800; color: var(--white); letter-spacing: -0.02em; margin: 0; }
   .footer-brand-name em { font-style: normal; color: var(--brand-tint); font-weight: 600; }
-  .footer-alliance-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 5px 12px; border-radius: 999px;
-    background: rgba(52,211,153,0.10); border: 1px solid rgba(52,211,153,0.28);
-    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: #6ee7b7; margin-left: 10px;
-  }
   .contact-left h2 {
     color: var(--white);
     font-size: clamp(30px, 3.6vw, 46px);
@@ -2834,7 +2802,6 @@
 <section class="courses-banner-sec" id="courses">
   <div class="courses-banner">
     <div>
-      <div class="ember-badge" style="margin-bottom:14px;"><span></span> Emberlern &middot; Self-Paced Courses</div>
       <h2>Practical Data, AI &amp; Tech Courses — First 3 Modules Free</h2>
       <p>Built around real workplace problems, not passive tutorials. Start with 3 free modules on our courses page, then continue inside the Emberlern learning portal.</p>
       <div class="courses-banner-pills">
@@ -3612,10 +3579,6 @@
 <section class="partners-band" id="partners" aria-label="Our Partners and Alliances">
   <div class="partners-top">
     <h2 class="partners-label">Our Partners &amp; Collaborators</h2>
-    <div class="siia-callout">
-      <span class="siia-dot" aria-hidden="true"></span>
-      <span>Now partnered with <strong>Women Techmakers Ghana</strong> &amp; <strong>Kambria&rsquo;s SIIA</strong> as an Impact Supporter</span>
-    </div>
   </div>
   <div class="partners-marquee">
     <div class="partners-track">
@@ -3792,7 +3755,6 @@
             <img src="/IMAGES/favicon/android-chrome-192x192.png" alt="" width="32" height="32">
             <span class="footer-brand-name">DataDiaries<em>with</em>Dee</span>
           </a>
-          <span class="footer-alliance-badge" style="margin-left:0;">Kambria SIIA &middot; Impact Supporter</span>
         </div>
         <h2>Let's Build Your<br>Data Future</h2>
         <p>Join our community, volunteer with our team, book coaching, or request corporate training — reach out and we'll respond within 48 hours.</p>
