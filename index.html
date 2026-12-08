@@ -1597,8 +1597,176 @@
     .cta-row { flex-direction: column; align-items: stretch; }
     .btn-primary, .btn-ghost { width: 100%; }
   }
+  /* ─── SMOOTH SCROLL, SCROLL-DRIVEN REVEALS & INFINITY GALLERY ── */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+  /* Subtle Webflow/Datains cursor spotlight on dark cards */
+  .course-card, .bento-card.dark, .facilitated-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .course-card::after, .bento-card.dark::before, .facilitated-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(147,197,253,0.16), transparent 65%);
+    transition: opacity 0.3s ease;
+  }
+  .course-card:hover::after, .bento-card.dark:hover::before, .facilitated-card:hover::after {
+    opacity: 1;
+  }
+
+  /* Native CSS Scroll-Driven Entry Animations (compositor-only opacity + transform) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes sda-enter {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 32px, 0) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+      }
+      .bento-card,
+      .team-card,
+      .course-card,
+      .service-card,
+      .flyer-card,
+      .fmt-card,
+      .outcome-item,
+      .event-card,
+      .facilitated-card,
+      .mentor-card,
+      .testi-card,
+      .testi-wall-card,
+      .faq-item {
+        animation: sda-enter linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 36%;
+      }
+    }
+  }
+
+  /* JS IntersectionObserver fallback for browsers without native view() timeline */
+  .sda-fallback-init {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sda-fallback-init.sda-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Upgraded Infinity Gallery */
+  .gallery-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .gallery-head-row .section-sub { margin-bottom: 0; }
+  .gallery-pause-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 18px;
+    min-block-size: 40px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .gallery-pause-btn:hover { background: rgba(255,255,255,0.16); border-color: rgba(165,171,255,0.55); }
+  .gallery-section .marquee-wrap {
+    padding-block: 10px;
+    mask-image: linear-gradient(90deg, transparent 0%, black 9%, black 91%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 9%, black 91%, transparent 100%);
+  }
+  .gallery-section .marquee-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    will-change: transform;
+    animation: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery-section .marquee-track {
+      animation: infinityStream 42s linear infinite;
+    }
+    .gallery-section .marquee-track.is-reverse {
+      animation-direction: reverse;
+      animation-duration: 50s;
+    }
+  }
+  .gallery-section.is-paused .marquee-track,
+  .gallery-section .marquee-track:hover,
+  .gallery-section .marquee-track:focus-within {
+    animation-play-state: paused !important;
+  }
+  @keyframes infinityStream {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+  }
+  .gal-photo {
+    flex-shrink: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.3s ease;
+  }
+  .gal-photo img {
+    display: block;
+    object-fit: cover;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gal-photo:hover {
+    transform: translate3d(0, -8px, 0) scale(1.03);
+    box-shadow: 0 26px 56px rgba(27,35,230,0.36), 0 12px 28px rgba(0,0,0,0.55);
+    border-color: rgba(147,197,253,0.62);
+    z-index: 6;
+  }
+  .gal-photo:hover img { transform: scale(1.07); }
+  .gal-photo .gal-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(4,9,30,0.92) 0%, rgba(4,9,30,0.45) 60%, transparent 100%);
+    padding: 36px 16px 14px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.94);
+    transform: translateY(4px);
+    transition: transform 0.3s ease;
+  }
+  .gal-photo:hover .gal-caption { transform: translateY(0); }
+
+  /* Respect reduced motion cleanly on motion-only properties without breaking color transitions */
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+    .hero-left > *, .hero-dot.is-active::after { animation: none !important; }
+    .hero-slide, .gal-photo, .gal-photo img, .team-portrait img, .bento-card, .team-card, .course-card, .service-card, .flyer-card, .mentor-card, .testi-card {
+      transition-property: color, background-color, border-color, box-shadow !important;
+    }
   }
 </style>
 <script type="application/ld+json">
@@ -1672,6 +1840,7 @@
   }
 }
 </script>
+<script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 </head>
 <body>
 
@@ -2629,11 +2798,15 @@
 
 <!-- PHOTO GALLERY -->
 <section class="gallery-section" id="gallery">
-  <div class="gallery-inner reveal">
-    <div class="section-kicker">In Action</div>
-    <div class="rule"></div>
-    <h2>Speaking, teaching &amp; leading together</h2>
-    <p class="section-sub">A glimpse of our team and community in the field — from conference stages and corporate classrooms to mentorship cohorts and community programmes across Ghana and beyond.</p>
+  <div class="gallery-inner">
+    <div class="gallery-head-row">
+      <div>
+        <div class="section-kicker">In Action</div>
+        <h2>Speaking, teaching &amp; leading together</h2>
+        <p class="section-sub">A glimpse of our team and community in the field — from conference stages and corporate classrooms to mentorship cohorts and community programmes across Ghana and beyond.</p>
+      </div>
+      <button type="button" class="gallery-pause-btn" id="gallery-toggle">Pause gallery</button>
+    </div>
   </div>
 
   <div class="marquee-wrap">
@@ -2682,7 +2855,7 @@
   </div>
   <div style="height:16px"></div>
   <div class="marquee-wrap">
-    <div class="marquee-track" style="animation-direction:reverse;animation-duration:44s">
+    <div class="marquee-track is-reverse">
 <div class="gal-photo" onclick="openLightbox(2)" style="width:240px;height:300px">
       <img src="/IMAGES/gallery-2.jpg" width="240" height="300" alt="Global Azure 2025" loading="lazy" style="width:100%;height:100%">
       <div class="gal-caption">Global Azure 2025</div>
@@ -3503,6 +3676,80 @@ revealEls.forEach(el => revealObs.observe(el));
 
   startTimer();
 })();
+</script>
+
+<script>
+/* Silky smooth scroll (Lenis), cursor spotlight, gallery pause control, and view() fallback */
+window.addEventListener('DOMContentLoaded', function () {
+  var noReduce = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+  // 1. Lenis inertial smooth scrolling (only when user allows motion)
+  if (noReduce && typeof window.Lenis === 'function') {
+    var lenis = new window.Lenis({
+      duration: 1.15,
+      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.5
+    });
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // Smooth anchor navigation via Lenis
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (e) {
+        var id = anchor.getAttribute('href');
+        if (!id || id === '#') return;
+        var target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          lenis.scrollTo(target, { offset: -64 });
+        }
+      });
+    });
+  }
+
+  // 2. Cursor-following subtle spotlight glow on dark cards
+  if (noReduce) {
+    document.querySelectorAll('.course-card, .bento-card.dark, .facilitated-card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+    });
+  }
+
+  // 3. Infinity Gallery accessible Pause / Play button (WCAG 2.2.2)
+  var galSec = document.getElementById('gallery');
+  var galBtn = document.getElementById('gallery-toggle');
+  if (galSec && galBtn) {
+    galBtn.addEventListener('click', function () {
+      var paused = galSec.classList.toggle('is-paused');
+      galBtn.textContent = paused ? 'Play gallery' : 'Pause gallery';
+    });
+  }
+
+  // 4. IntersectionObserver fallback when native CSS view() timeline is unsupported
+  if (noReduce && !CSS.supports('(animation-timeline: view()) and (animation-range: entry)')) {
+    var els = document.querySelectorAll('.bento-card, .team-card, .course-card, .service-card, .flyer-card, .fmt-card, .outcome-item, .event-card, .facilitated-card, .mentor-card, .testi-card, .testi-wall-card, .faq-item');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sda-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) {
+      el.classList.add('sda-fallback-init');
+      io.observe(el);
+    });
+  }
+});
 </script>
 </body>
 </html>
