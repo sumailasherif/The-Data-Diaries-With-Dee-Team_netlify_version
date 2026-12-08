@@ -415,9 +415,10 @@
   }
   .hero .btn-primary:hover { background: #e8f0ff; color: var(--brand); }
   .hero .btn-ghost {
-    border-color: rgba(255,255,255,0.28);
+    border-color: rgba(255,255,255,0.34);
     color: var(--white);
-    background: rgba(255,255,255,0.06);
+    background: rgba(5,17,51,0.58);
+    backdrop-filter: blur(8px);
   }
   .hero .btn-ghost:hover {
     border-color: rgba(255,255,255,0.6);
@@ -539,8 +540,9 @@
   }
   .testi-wall-shot {
     flex: 1; min-height: 260px; background: #0c1236; overflow: hidden; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 10px;
   }
-  .testi-wall-shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+  .testi-wall-shot img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 8px; transition: transform 0.35s ease; }
   .testi-wall-shot:hover img { transform: scale(1.03); }
   .testi-wall-foot { padding: 20px 22px; }
   .testi-wall-foot h3 { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
