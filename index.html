@@ -1206,6 +1206,50 @@
   }
   .team-values-cta:hover { color: var(--brand); border-color: var(--brand); }
 
+  /* Compact Courses Highlight Banner on Home (full catalog lives on courses.html) */
+  .courses-banner-sec {
+    padding: clamp(52px, 6vw, 76px) clamp(20px, 5vw, 60px);
+    background: var(--white);
+  }
+  .courses-banner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    background: linear-gradient(135deg, #060e2e 0%, #0e1e63 58%, #1835a8 100%);
+    border: 1px solid rgba(147,197,253,0.22);
+    border-radius: 22px;
+    padding: clamp(32px, 4.5vw, 52px);
+    color: var(--white);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) auto;
+    gap: 32px;
+    align-items: center;
+    box-shadow: 0 24px 60px rgba(6,14,46,0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .courses-banner::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 50% 60% at 90% 20%, rgba(96,165,250,0.28) 0%, transparent 65%);
+  }
+  .courses-banner > * { position: relative; z-index: 1; }
+  .courses-banner h2 { color: var(--white); font-size: clamp(24px, 2.8vw, 36px); margin-bottom: 10px; }
+  .courses-banner p { font-size: 15.5px; color: rgba(226,238,255,0.82); line-height: 1.7; max-width: 600px; margin-bottom: 18px; }
+  .courses-banner-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .courses-banner-pill {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    padding: 5px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); color: #dbeafe;
+  }
+  .courses-banner-actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; min-width: 220px; }
+  .courses-banner-actions .btn-primary { background: var(--white); color: #091840; }
+  .courses-banner-actions .btn-primary:hover { background: #e8f0ff; color: var(--brand); }
+  .courses-banner-actions .btn-ghost { border-color: rgba(255,255,255,0.32); color: var(--white); background: rgba(255,255,255,0.06); }
+  .courses-banner-actions .btn-ghost:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.6); }
+  @media (max-width: 900px) {
+    .courses-banner { grid-template-columns: 1fr; }
+    .courses-banner-actions { flex-direction: row; flex-wrap: wrap; }
+  }
+
   /* ─── EMBERLERN COURSES (#courses · Midnight Showcase) ── */
   .courses-sec {
     padding: var(--sec-pad) clamp(20px, 5vw, 60px);
@@ -2028,7 +2072,7 @@
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#team">Team</a></li>
-    <li><a href="#courses">Courses</a></li>
+    <li><a href="courses.html">Courses</a></li>
     <li><a href="#services">Services</a></li>
     <li class="nav-more">
       <button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false">Community <span aria-hidden="true">&#9662;</span></button>
@@ -2054,7 +2098,7 @@
 <div class="mobile-menu" id="mobile-menu">
   <a href="#about" class="mobile-link">About</a>
   <a href="#team" class="mobile-link">Team</a>
-  <a href="#courses" class="mobile-link">Courses</a>
+  <a href="courses.html" class="mobile-link">Courses</a>
   <a href="#services" class="mobile-link">Services</a>
   <a href="#workshops" class="mobile-link">Live Training</a>
   <a href="#mentorship" class="mobile-link">Mentorship</a>
@@ -2081,7 +2125,7 @@
         </div>
         <div class="cta-row">
           <a href="#contact" id="hero-cta-primary" class="btn-primary">Join the Community &rarr;</a>
-          <a href="#courses" id="hero-cta-secondary" class="btn-ghost">Explore Courses</a>
+          <a href="courses.html" id="hero-cta-secondary" class="btn-ghost">Explore Courses</a>
         </div>
       </div>
 
@@ -2129,7 +2173,7 @@
         <div class="proof-sub">Read all testimonials &rarr;</div>
       </a>
 
-      <a href="#courses" class="proof-card">
+      <a href="courses.html" class="proof-card">
         <div class="proof-top">
           <div class="proof-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -2226,29 +2270,6 @@
           <div class="track-stat-desc">Real business workflows you apply on Monday morning</div>
         </div>
       </div>
-    </div>
-
-    <!-- Row 3: Two Supporting Community Cards -->
-    <div class="bento-grid">
-      <article class="bento-card span-6">
-        <span class="bento-kicker">Three Community Pillars</span>
-        <h3>Data Analytics &middot; AI &middot; Cybersecurity</h3>
-        <p>Equipping students, career switchers, and corporate teams with a shared language for modern analytics, practical AI operations, and digital safety.</p>
-        <div class="cta-row" style="margin-top:auto;">
-          <a href="#courses" class="btn-primary">Explore Emberlern</a>
-          <a href="#workshops" class="btn-ghost">Past Sessions</a>
-        </div>
-      </article>
-
-      <article class="bento-card span-6">
-        <span class="bento-kicker">Accra &amp; Beyond</span>
-        <h3>Led by our founder, powered by our team</h3>
-        <p>Whether you are opening a spreadsheet for the first time, stepping into your first data role, or upskilling an entire organisation, our team builds a practical path around your goals.</p>
-        <div class="cta-row" style="margin-top:auto;">
-          <a href="#team" class="btn-primary">Meet the Team</a>
-          <a href="about-data-with-dee.html" class="btn-ghost">Founder &amp; Official Details</a>
-        </div>
-      </article>
     </div>
   </div>
 </section>
@@ -2472,50 +2493,25 @@
   </div>
 </section>
 
-<!-- EMBERLERN COURSES (Elevated right after Team) -->
-<section class="courses-sec" id="courses">
-  <div class="courses-inner">
-    <div class="ember-badge"><span></span> Emberlern · the learning platform</div>
-    <div class="rule" style="background:#8f95ff;margin:0 auto"></div>
-    <h2>Top courses, built around what young people are actually stuck on</h2>
-    <p class="section-sub">Emberlern starts from the pain point, not the syllabus. Each course answers a sentence we hear from young people every week — and answers it with work you do, not videos you nod along to. First three modules free, no card needed.</p>
-
-    <div class="course-grid">
-      <div class="course-card">
-        <div class="course-pain">&ldquo;I&rsquo;ve watched a hundred tutorials and still can&rsquo;t do the job.&rdquo;</div>
-        <div class="course-name">How to Be a Top-Notch Data Analyst</div>
-        <div class="course-desc">Excel, SQL, Power BI and Python, taught in the order employers actually ask for them &mdash; built backwards from an analysis of 328 real analyst job descriptions.</div>
-        <div class="course-pills"><div class="course-pill">10 modules</div><div class="course-pill">58 lessons</div><div class="course-pill">~11h + capstone</div><div class="course-pill">No prerequisites</div></div>
-        <a class="course-cta" href="emberlern.html#courses">View the full curriculum <span>&rarr;</span></a>
-      </div>
-      <div class="course-card">
-        <div class="course-pain">&ldquo;Everyone says AI will take my job.&rdquo;</div>
-        <div class="course-name">AI for Business Operations</div>
-        <div class="course-desc">Gartner expects over 40% of agentic AI projects to be cancelled by 2027. This course is about not being in that 40%: pick the right process, take a baseline, put the human where the risk is, prove the saving.</div>
-        <div class="course-pills"><div class="course-pill">8 modules</div><div class="course-pill">42 lessons</div><div class="course-pill">~7h 30m + capstone</div><div class="course-pill">No coding required</div></div>
-        <a class="course-cta" href="emberlern.html#courses">View the full curriculum <span>&rarr;</span></a>
-      </div>
-      <div class="course-card">
-        <div class="course-pain">&ldquo;I need to earn online but I don&rsquo;t know what to sell.&rdquo;</div>
-        <div class="course-name">The Assistant They Can&rsquo;t Replace</div>
-        <div class="course-desc">Virtual assistance built for what AI has already automated and what it hasn&rsquo;t &mdash; inbox, calendar, files, research, and running it as a real business, through one running client start to finish.</div>
-        <div class="course-pills"><div class="course-pill">10 modules</div><div class="course-pill">50 lessons</div><div class="course-pill">~10h + capstone</div><div class="course-pill">No prerequisites</div></div>
-        <a class="course-cta" href="course-01.html">View the full curriculum <span>&rarr;</span></a>
-      </div>
-      <div class="course-card">
-        <div class="course-pain">&ldquo;I want to start in tech but I can&rsquo;t code.&rdquo;</div>
-        <div class="course-name">The Ticket That Doesn&rsquo;t Come Back</div>
-        <div class="course-desc">Customer support built around the judgement AI can&rsquo;t fake: reading a policy, de-escalating a real complaint, and knowing when to bend the rules and when not to.</div>
-        <div class="course-pills"><div class="course-pill">10 modules</div><div class="course-pill">50 lessons</div><div class="course-pill">~10h + capstone</div><div class="course-pill">No prerequisites</div></div>
-        <a class="course-cta" href="course-02.html">View the full curriculum <span>&rarr;</span></a>
+<!-- COURSES HIGHLIGHT BANNER (Full catalog on courses.html -> emberlern.html) -->
+<section class="courses-banner-sec" id="courses">
+  <div class="courses-banner">
+    <div>
+      <div class="ember-badge" style="margin-bottom:14px;"><span></span> Emberlern &middot; Self-Paced Courses</div>
+      <h2>Practical Data, AI &amp; Tech Courses — First 3 Modules Free</h2>
+      <p>Built around real workplace problems, not passive tutorials. Start with 3 free modules on our courses page, then continue inside the Emberlern learning portal.</p>
+      <div class="courses-banner-pills">
+        <span class="courses-banner-pill">Data Analytics</span>
+        <span class="courses-banner-pill">AI for Business Operations</span>
+        <span class="courses-banner-pill">Virtual Assistance</span>
+        <span class="courses-banner-pill">Customer Support</span>
+        <span class="courses-banner-pill">Cybersecurity</span>
       </div>
     </div>
-
-    <div class="courses-foot">
-      <a class="ember-btn" href="emberlern.html">Explore Emberlern</a>
-      <a class="ember-btn ghost" href="emberlern.html#inside">See inside a course</a>
+    <div class="courses-banner-actions">
+      <a href="courses.html" class="btn-primary">Explore All Courses &rarr;</a>
+      <a href="emberlern.html" class="btn-ghost">Open Learning Portal</a>
     </div>
-    <div class="courses-note">Anyone can watch a tutorial. You came here to get good.</div>
   </div>
 </section>
 
@@ -2673,46 +2669,6 @@
   <p class="train-note">Every session is hosted on LinkedIn Live and open to anyone. Want a version of this programme run inside your organisation? <a href="#contact">Let's talk</a>.</p>
 </section>
 
-<!-- FORMAT -->
-<section class="format-section" id="training">
-  <div class="format-inner">
-    <div class="section-kicker">Training</div>
-    <div class="rule" style="background:#60a5fa"></div>
-    <h2>Training that works for your schedule</h2>
-    <p class="section-sub">Flexible formats to fit your team, whether you are in one office or spread across cities.</p>
-    <div class="format-grid">
-      <div class="fmt-card">
-        <div class="fmt-icon">
-          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
-        </div>
-        <div class="fmt-name">On-site</div>
-        <div class="fmt-desc">Our facilitators come to your office. Best for hands-on sessions and building team cohesion.</div>
-      </div>
-      <div class="fmt-card">
-        <div class="fmt-icon">
-          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        </div>
-        <div class="fmt-name">Virtual live</div>
-        <div class="fmt-desc">Live Zoom or Google Meet sessions. Ideal for remote and distributed teams.</div>
-      </div>
-      <div class="fmt-card">
-        <div class="fmt-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-        <div class="fmt-name">Intensive sprint</div>
-        <div class="fmt-desc">Full-day or multi-day focused training. Maximum progress with minimal disruption.</div>
-      </div>
-      <div class="fmt-card">
-        <div class="fmt-icon">
-          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        </div>
-        <div class="fmt-name">Weekly sessions</div>
-        <div class="fmt-desc">Spread learning across weeks. Less disruption and more time to apply skills.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- OUTCOMES -->
 <section class="outcomes" id="outcomes">
   <div class="section-kicker">What your team gains</div>
@@ -2753,11 +2709,6 @@
       </div>
     </div>
     <div>
-      <div class="quote-block">
-        <div class="quote-mark">"</div>
-        <div class="quote-text">Our finance team was spending three hours every Monday on a report that now takes 20 minutes. The Excel training was worth every pesewa.</div>
-        <div class="quote-attr">Finance Manager, Accra-based company</div>
-      </div>
       <div class="sectors-label">Sectors trained</div>
       <div class="sector-pills">
         <div class="sector-pill">Finance, Banking</div>
@@ -3405,7 +3356,7 @@
         <a href="#services">Freelance Projects</a>
         <a href="#services">Personal Coaching</a>
         <a href="#workshops">Corporate Training</a>
-        <a href="#courses">Courses</a>
+        <a href="courses.html">Courses</a>
         <a href="#workshops">Excel Workshops</a>
         <a href="#workshops">Python for Business</a>
       </div>
@@ -3825,7 +3776,7 @@ revealEls.forEach(el => revealObs.observe(el));
       headline: 'Turning Raw Data<br>Into <em>Real Decisions</em>',
       desc: 'A practical digital learning community and training team in Accra, Ghana — equipping professionals, students, and organisations across Africa with job-ready data, AI, and analytics skills.',
       cta1Text: 'Join the Community →', cta1Href: '#contact',
-      cta2Text: 'Explore Courses', cta2Href: '#courses'
+      cta2Text: 'Explore Courses', cta2Href: 'courses.html'
     },
     {
       num: '02 / 05',
@@ -3848,7 +3799,7 @@ revealEls.forEach(el => revealObs.observe(el));
       kicker: 'AI &amp; Innovation',
       headline: 'Building Africa&rsquo;s<br><em>AI &amp; Data Future</em>',
       desc: 'Through datathons, 12 unbroken months of free live sessions, and Emberlern courses, we bridge Africa&rsquo;s data, AI, and cybersecurity skills gap in public.',
-      cta1Text: 'Explore Emberlern →', cta1Href: '#courses',
+      cta1Text: 'Explore Courses →', cta1Href: 'courses.html',
       cta2Text: 'About the Community', cta2Href: '#about'
     },
     {
