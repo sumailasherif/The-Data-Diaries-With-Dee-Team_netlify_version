@@ -1061,12 +1061,15 @@
     padding: clamp(48px, 6vw, 72px) clamp(20px, 5vw, 60px);
   }
   .team-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     column-gap: clamp(20px, 2.8vw, 34px);
     row-gap: clamp(34px, 4vw, 48px);
   }
   .team-card {
+    flex: 0 1 calc((100% - 2 * clamp(20px, 2.8vw, 34px)) / 3);
+    min-width: 240px;
     display: flex;
     flex-direction: column;
     background: transparent;
@@ -1195,8 +1198,60 @@
     color: #5a6375;
     margin-top: 8px;
   }
-  .team-portrait.is-open {
-    background: linear-gradient(155deg, #0b1640 0%, #1b23e6 100%);
+  .team-join-card {
+    margin-top: clamp(40px, 5vw, 56px);
+    background: linear-gradient(135deg, #0b1640 0%, #162a82 55%, #1b23e6 100%);
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: clamp(26px, 3.5vw, 40px) clamp(24px, 4vw, 48px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-shadow: 0 20px 50px -24px rgba(11, 22, 64, 0.45);
+  }
+  .team-join-copy { max-width: 620px; }
+  .team-join-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-bottom: 8px;
+  }
+  .team-join-copy h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(24px, 2.6vw, 32px);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.15;
+    margin: 0 0 10px;
+  }
+  .team-join-copy p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.84);
+    margin: 0;
+  }
+  .team-join-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    color: #0b1640;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 13px 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .team-join-cta:hover {
+    background: #eff6ff;
+    transform: translateY(-2px);
   }
   .team-values-grid {
     display: grid;
@@ -2184,7 +2239,7 @@
     .bento-card.span-6 { grid-column: span 12; }
     .team-header-split { grid-template-columns: 1fr; gap: 24px; }
     .team-motto-col { border-left: none; border-top: 1px solid #cbc8c1; padding-left: 0; padding-top: 20px; }
-    .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .team-card { flex: 0 1 calc((100% - clamp(20px, 2.8vw, 34px)) / 2); }
     .team-values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .services-grid { grid-template-columns: 1fr; }
     .format-grid { grid-template-columns: 1fr 1fr; }
@@ -2198,7 +2253,7 @@
   }
   @media (max-width: 560px) {
     .hero-stats { grid-template-columns: 1fr; }
-    .team-grid { grid-template-columns: 1fr; }
+    .team-card { flex: 1 1 100%; }
     .team-values-grid { grid-template-columns: 1fr; }
     .track-metrics { grid-template-columns: 1fr; }
     .outcomes-cards { grid-template-columns: 1fr; }
@@ -2775,24 +2830,16 @@
           <p class="team-role">AI / Entrepreneurship Lead &middot; Frontend Co-Lead</p>
           <p class="team-desc">Leads AI tools, startup spotlights, and intelligent platform features while co-leading frontend UI architecture, testing, and launch.</p>
         </article>
+      </div>
 
-        <!-- 6. Open Community Contributor Slot -->
-        <article class="team-card">
-          <div class="team-portrait is-open">
-            <div class="team-portrait-placeholder">
-              <div class="team-portrait-silhouette" aria-hidden="true">+</div>
-              <span class="team-portrait-hint">Open Contributor</span>
-            </div>
-          </div>
-          <div class="team-meta-row">
-            <h3 class="team-name">Join Our Team</h3>
-            <a class="team-linkedin" href="#contact" aria-label="Apply to volunteer or contribute">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-          <p class="team-role">Volunteer &middot; Mentor &middot; Educator</p>
-          <p class="team-desc">Every member contributes at least one resource in their area of expertise. Reach out to collaborate with us.</p>
-        </article>
+      <!-- Separate Open Contributor Callout -->
+      <div class="team-join-card">
+        <div class="team-join-copy">
+          <div class="team-join-eyebrow">Open Contributor &middot; Volunteer &middot; Mentor &middot; Educator</div>
+          <h3>Join Our Team</h3>
+          <p>Every member contributes at least one resource in their area of expertise. Reach out to collaborate with us and help grow Africa&rsquo;s data community.</p>
+        </div>
+        <a href="#contact" class="team-join-cta">Become a Contributor &rarr;</a>
       </div>
     </div>
   </div>
