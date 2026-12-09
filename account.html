@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<script>try{var s=localStorage.getItem('color-scheme');if(s==='light'||s==='dark'){document.querySelector('meta[name="color-scheme"]').content=s;document.documentElement.setAttribute('data-theme',s)}}catch(e){}</script>
 <title>My Courses | DataDiarieswithDee Learning Hub</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -17,7 +15,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="/theme.css">
 <style>
   :root {
     --bg: #f5f7ff;
@@ -95,16 +92,6 @@
   <div class="hub-nav-right">
     <a href="/emberlern.html" class="hub-nav-link">Learning Hub</a>
     <a href="/courses.html" class="hub-nav-link">All Courses</a>
-    <button type="button" class="dd-theme-toggle" data-theme-toggle title="Switch light or dark theme">
-      <span class="dd-to-dark">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <span class="dd-sr-only">Switch to dark mode</span>
-      </span>
-      <span class="dd-to-light">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        <span class="dd-sr-only">Switch to light mode</span>
-      </span>
-    </button>
   </div>
 </header>
 <main>
@@ -116,7 +103,6 @@
   <div id="subs"></div>
   <p style="margin-top:28px"><button class="alt" id="out" hidden>Sign out</button></p>
 </main>
-<script src="/theme.js" defer></script>
 <script src="/auth.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
