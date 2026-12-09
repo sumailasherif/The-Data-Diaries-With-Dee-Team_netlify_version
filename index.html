@@ -1801,9 +1801,9 @@
   .fmt-name { font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
   .fmt-desc { font-size: 14px; color: var(--body); line-height: 1.65; }
 
-  /* ─── OUTCOMES (#outcomes · Compact 4-Col Photo Cards) ─── */
+  /* ─── OUTCOMES (#outcomes · Interactive Skills Showcase) ── */
   .outcomes {
-    padding: clamp(64px, 7vw, 92px) clamp(20px, 5vw, 60px);
+    padding: clamp(68px, 7.5vw, 96px) clamp(20px, 5vw, 60px);
     background: var(--surface);
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
@@ -1817,70 +1817,305 @@
     gap: 24px;
     margin-bottom: 36px;
   }
-  .outcomes-head .section-sub { margin-bottom: 0; max-width: 520px; }
+  .outcomes-head .section-sub { margin-bottom: 0; max-width: 540px; }
   .outcomes-sectors { max-width: 440px; }
   .sectors-label {
     font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
-    letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
   }
-  .sector-pills { display: flex; gap: 7px; flex-wrap: wrap; }
-  .sector-pill {
-    background: var(--white); border: 1px solid var(--border); border-radius: 999px;
-    padding: 5px 12px; font-size: 12px; font-weight: 600; color: var(--ink-2);
+  .sectors-inline {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    line-height: 1.65;
   }
-  .outcomes-cards {
+  .sectors-inline span { color: var(--brand); margin: 0 6px; font-weight: 400; opacity: 0.55; }
+
+  .skills-workbench {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: minmax(270px, 0.92fr) minmax(0, 1.42fr);
+    gap: clamp(18px, 2.5vw, 28px);
+    align-items: stretch;
   }
-  .outcome-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 12px;
+  .skill-tabs {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    box-shadow: var(--shadow-xs);
-    transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s ease, border-color 0.25s ease;
+    gap: 10px;
   }
-  .outcome-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--border-strong);
-  }
-  .outcome-media {
+  .skill-tab {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #0c173d;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 16px;
+    border-radius: 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   }
-  .outcome-media img {
+  .skill-tab:hover {
+    border-color: var(--border-strong);
+    transform: translateX(3px);
+  }
+  .skill-tab[aria-selected="true"] {
+    background: var(--white);
+    border-color: var(--brand);
+    box-shadow: 0 14px 32px -16px rgba(27, 35, 230, 0.35), inset 4px 0 0 var(--brand);
+    transform: translateX(4px);
+  }
+  .skill-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .skill-ico svg { width: 22px; height: 22px; display: block; }
+  .skill-ico.is-excel  { background: #e8f5ee; color: #1d6f42; }
+  .skill-ico.is-sql    { background: #e8f0ff; color: #2563eb; }
+  .skill-ico.is-python { background: #eef4fb; color: #306998; }
+  .skill-ico.is-pbi    { background: #fef7e0; color: #c78d00; }
+  .skill-ico.is-ai     { background: #eef0ff; color: #4338ca; }
+
+  .skill-tab-text { min-width: 0; flex: 1; }
+  .skill-tab-name {
     display: block;
-    width: 100%;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+    margin-bottom: 2px;
+  }
+  .skill-tab-sub {
+    display: block;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .skill-tab-arrow {
+    color: var(--muted);
+    font-size: 15px;
+    opacity: 0.45;
+    transition: transform 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  }
+  .skill-tab[aria-selected="true"] .skill-tab-arrow {
+    color: var(--brand);
+    opacity: 1;
+    transform: translateX(2px);
+  }
+
+  .skill-stage {
+    position: relative;
+    border-radius: 24px;
+    background:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(145deg, #071238 0%, #0d2166 56%, #1834a6 100%);
+    background-size: 32px 32px, 32px 32px, 100% 100%;
+    color: var(--white);
+    padding: clamp(24px, 3.2vw, 38px);
+    box-shadow: 0 24px 60px -24px rgba(7, 18, 56, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .skill-panel[hidden] { display: none; }
+  .skill-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
     height: 100%;
-    object-fit: cover;
-    object-position: 50% 25%;
-    filter: grayscale(100%) contrast(1.05);
-    transition: filter 0.45s ease, transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    animation: skillFadeIn 0.28s ease;
   }
-  .outcome-card:hover .outcome-media img {
-    filter: grayscale(0%);
-    transform: scale(1.05);
+  @keyframes skillFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
-  .outcome-badge {
-    position: absolute;
-    top: 10px; left: 10px;
-    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-    background: rgba(6,14,40,0.84); color: var(--white);
-    padding: 4px 9px; border-radius: 8px;
-    backdrop-filter: blur(6px);
+  .skill-panel-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-bottom: 8px;
   }
-  .outcome-body { padding: 4px 8px 10px; }
-  .outcome-title { font-size: 16.5px; font-weight: 800; color: var(--ink); margin-bottom: 6px; line-height: 1.25; }
-  .outcome-desc { font-size: 13.5px; color: var(--body); line-height: 1.6; }
+  .skill-panel-head h3 {
+    font-size: clamp(22px, 2.5vw, 30px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    margin: 0 0 8px;
+  }
+  .skill-panel-head p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    max-width: 560px;
+  }
+
+  .skill-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .skill-metric {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .skill-metric strong {
+    display: block;
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 2px;
+  }
+  .skill-metric span {
+    font-size: 12.5px;
+    color: #bfdbfe;
+  }
+
+  .skill-split-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+  .skill-deliverables {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    justify-content: center;
+  }
+  .skill-deliverables li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .skill-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(96, 165, 250, 0.22);
+    color: #93c5fd;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .skill-preview {
+    background: rgba(4, 10, 30, 0.65);
+    border: 1px solid rgba(147, 197, 253, 0.22);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: #dbeafe;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .skill-preview-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #60a5fa;
+  }
+  .skill-preview code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    white-space: pre-wrap;
+    color: #e2e8f0;
+  }
+  .skill-preview .kw { color: #93c5fd; font-weight: 600; }
+  .skill-preview .fn { color: #6ee7b7; }
+  .skill-preview .num { color: #fde68a; }
+  .skill-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 62px;
+    padding-top: 6px;
+  }
+  .skill-bar {
+    flex: 1;
+    border-radius: 6px 6px 2px 2px;
+    background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+  }
+  .skill-bar.is-accent { background: linear-gradient(180deg, #fde047 0%, #eab308 100%); }
+  .skill-flow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .skill-flow-node {
+    flex: 1;
+    text-align: center;
+    padding: 8px 6px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--white);
+    font-weight: 600;
+  }
+  .skill-flow-node.is-end {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: rgba(74, 222, 128, 0.4);
+    color: #86efac;
+  }
+
+  .skill-panel-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .skill-panel-note {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.68);
+  }
+  .skill-panel-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    color: #071238;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .skill-panel-cta:hover { background: #eff6ff; transform: translateY(-1px); }
 
   /* ─── TABS (Speaking & Mentorship) ────────────────────── */
   .tabs-wrap { max-width: var(--max-w); margin: 28px auto 0; }
@@ -2299,7 +2534,12 @@
     .team-values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .services-grid { grid-template-columns: 1fr; }
     .format-grid { grid-template-columns: 1fr 1fr; }
-    .outcomes-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .skills-workbench { grid-template-columns: 1fr; }
+    .skill-tabs { flex-direction: row; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+    .skill-tabs::-webkit-scrollbar { display: none; }
+    .skill-tab { flex: 0 0 auto; min-width: 215px; }
+    .skill-tab[aria-selected="true"] { transform: none; }
+    .skill-split-body { grid-template-columns: 1fr; }
     .events-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .facilitated-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .voices { grid-template-columns: 1fr; }
@@ -2312,7 +2552,7 @@
     .team-card { flex: 1 1 100%; }
     .team-values-grid { grid-template-columns: 1fr; }
     .track-metrics { grid-template-columns: 1fr; }
-    .outcomes-cards { grid-template-columns: 1fr; }
+    .skill-metrics { grid-template-columns: 1fr; }
     .format-grid { grid-template-columns: 1fr; }
     .field-row { grid-template-columns: 1fr; }
     .form-card { padding: 24px 20px; }
@@ -3151,72 +3391,252 @@
   <p class="train-note">Every session is hosted on LinkedIn Live and open to anyone. Want a version of this programme run inside your organisation? <a href="#contact">Let's talk</a>.</p>
 </section>
 
-<!-- OUTCOMES -->
+<!-- OUTCOMES (Interactive Skills Showcase) -->
 <section class="outcomes" id="outcomes">
   <div class="outcomes-inner">
     <div class="outcomes-head">
       <div>
         <div class="section-kicker">What Your Team Gains</div>
         <h2>Skills they will use on Monday morning</h2>
-        <p class="section-sub">No theory for its own sake — every session is anchored in real workplace tasks your team actually faces.</p>
+        <p class="section-sub">Select a skill below to see the exact workflows, deliverables, and measurable impact your team walks away with.</p>
       </div>
       <div class="outcomes-sectors">
         <div class="sectors-label">Sectors trained</div>
-        <div class="sector-pills">
-          <span class="sector-pill">Finance &amp; Banking</span>
-          <span class="sector-pill">Healthcare</span>
-          <span class="sector-pill">FMCG</span>
-          <span class="sector-pill">NGOs</span>
-          <span class="sector-pill">Education</span>
-          <span class="sector-pill">Logistics</span>
+        <div class="sectors-inline">
+          Finance &amp; Banking<span>&middot;</span>Healthcare<span>&middot;</span>FMCG<span>&middot;</span>NGOs<span>&middot;</span>Education<span>&middot;</span>Logistics
         </div>
       </div>
     </div>
 
-    <div class="outcomes-cards">
-      <article class="outcome-card">
-        <div class="outcome-media">
-          <img src="/IMAGES/gallery-1.jpg" alt="Cohort automating weekly reports" loading="lazy">
-          <span class="outcome-badge">01</span>
-        </div>
-        <div class="outcome-body">
-          <h3 class="outcome-title">Faster reporting</h3>
-          <p class="outcome-desc">Cut weekly and monthly reporting time by automating repetitive tasks in Excel and Python.</p>
-        </div>
-      </article>
+    <div class="skills-workbench">
+      <!-- Left: Interactive Skill Selector -->
+      <div class="skill-tabs" role="tablist" aria-label="Core practical data and AI skills">
+        <button class="skill-tab" type="button" role="tab" id="skill-tab-excel" aria-selected="true" aria-controls="skill-panel-excel" tabindex="0">
+          <span class="skill-ico is-excel" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+          </span>
+          <span class="skill-tab-text">
+            <span class="skill-tab-name">Excel &amp; Automation</span>
+            <span class="skill-tab-sub">Power Query, formulas &amp; reports</span>
+          </span>
+          <span class="skill-tab-arrow" aria-hidden="true">&rarr;</span>
+        </button>
 
-      <article class="outcome-card">
-        <div class="outcome-media">
-          <img src="/IMAGES/gallery-8.jpg" alt="Presenting data insights to leadership" loading="lazy">
-          <span class="outcome-badge">02</span>
-        </div>
-        <div class="outcome-body">
-          <h3 class="outcome-title">Better decisions</h3>
-          <p class="outcome-desc">Ask sharper questions of your data and present clear, actionable findings to management.</p>
-        </div>
-      </article>
+        <button class="skill-tab" type="button" role="tab" id="skill-tab-sql" aria-selected="false" aria-controls="skill-panel-sql" tabindex="-1">
+          <span class="skill-ico is-sql" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+          </span>
+          <span class="skill-tab-text">
+            <span class="skill-tab-name">SQL &amp; Databases</span>
+            <span class="skill-tab-sub">Query live company tables cleanly</span>
+          </span>
+          <span class="skill-tab-arrow" aria-hidden="true">&rarr;</span>
+        </button>
 
-      <article class="outcome-card">
-        <div class="outcome-media">
-          <img src="/IMAGES/gallery-11.jpg" alt="Team building shared data literacy" loading="lazy">
-          <span class="outcome-badge">03</span>
-        </div>
-        <div class="outcome-body">
-          <h3 class="outcome-title">Shared data language</h3>
-          <p class="outcome-desc">When everyone reads metrics the same way, meetings get shorter and decisions move faster.</p>
-        </div>
-      </article>
+        <button class="skill-tab" type="button" role="tab" id="skill-tab-python" aria-selected="false" aria-controls="skill-panel-python" tabindex="-1">
+          <span class="skill-ico is-python" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+          </span>
+          <span class="skill-tab-text">
+            <span class="skill-tab-name">Python for Analytics</span>
+            <span class="skill-tab-sub">Clean messy files &amp; automate jobs</span>
+          </span>
+          <span class="skill-tab-arrow" aria-hidden="true">&rarr;</span>
+        </button>
 
-      <article class="outcome-card">
-        <div class="outcome-media">
-          <img src="/IMAGES/gallery-9.jpg" alt="Tracking measurable team growth and ROI" loading="lazy">
-          <span class="outcome-badge">04</span>
+        <button class="skill-tab" type="button" role="tab" id="skill-tab-pbi" aria-selected="false" aria-controls="skill-panel-pbi" tabindex="-1">
+          <span class="skill-ico is-pbi" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="13"/><line x1="12" y1="20" x2="12" y2="8"/><line x1="18" y1="20" x2="18" y2="4"/></svg>
+          </span>
+          <span class="skill-tab-text">
+            <span class="skill-tab-name">Power BI &amp; Dashboards</span>
+            <span class="skill-tab-sub">Live executive KPI scorecards</span>
+          </span>
+          <span class="skill-tab-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <button class="skill-tab" type="button" role="tab" id="skill-tab-ai" aria-selected="false" aria-controls="skill-panel-ai" tabindex="-1">
+          <span class="skill-ico is-ai" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3L19.5 10.5l-5.3 2.2L12 18l-2.2-5.3-5.3-2.2 5.3-2.2L12 3z"/><circle cx="19" cy="19" r="2"/></svg>
+          </span>
+          <span class="skill-tab-text">
+            <span class="skill-tab-name">AI for Operations</span>
+            <span class="skill-tab-sub">Smarter daily team workflows</span>
+          </span>
+          <span class="skill-tab-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+
+      <!-- Right: Dynamic Outcome Stage -->
+      <div class="skill-stage">
+        <!-- 1. Excel -->
+        <div class="skill-panel" role="tabpanel" id="skill-panel-excel" aria-labelledby="skill-tab-excel">
+          <div class="skill-panel-head">
+            <div class="skill-panel-kicker">Excel &amp; Automation &middot; Faster Reporting</div>
+            <h3>Cut Monday reporting from 3 hours to 20 minutes</h3>
+            <p>Replace manual copy-pasting and fragile VLOOKUPs with reusable Power Query pipelines, XLOOKUP models, and one-click refresh workbooks.</p>
+          </div>
+          <div class="skill-metrics">
+            <div class="skill-metric"><strong>3 hrs &rarr; 20 min</strong><span>Weekly management report turnaround</span></div>
+            <div class="skill-metric"><strong>1-Click Refresh</strong><span>Repeatable Power Query data cleaning</span></div>
+          </div>
+          <div class="skill-split-body">
+            <ul class="skill-deliverables">
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>Automated multi-sheet reconciliation &amp; KPI summaries</span></li>
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>Dynamic PivotTables &amp; slicers built on real team files</span></li>
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>Error-proof templates your whole department can reuse</span></li>
+            </ul>
+            <div class="skill-preview">
+              <div class="skill-preview-label">Monday Workflow Pipeline</div>
+              <div class="skill-flow">
+                <div class="skill-flow-node">Raw CSVs</div>
+                <span aria-hidden="true">&rarr;</span>
+                <div class="skill-flow-node">Power Query</div>
+                <span aria-hidden="true">&rarr;</span>
+                <div class="skill-flow-node is-end">Live Report</div>
+              </div>
+              <code><span class="kw">=XLOOKUP</span>(A2, Sales[ID], Sales[Rev], <span class="num">0</span>)</code>
+            </div>
+          </div>
+          <div class="skill-panel-foot">
+            <span class="skill-panel-note">Includes pre- &amp; post-training capability assessment</span>
+            <a href="#contact" class="skill-panel-cta">Train your team on Excel &rarr;</a>
+          </div>
         </div>
-        <div class="outcome-body">
-          <h3 class="outcome-title">Measurable return</h3>
-          <p class="outcome-desc">Pre- and post-training assessments let you track, verify, and report your team's real growth.</p>
+
+        <!-- 2. SQL -->
+        <div class="skill-panel" role="tabpanel" id="skill-panel-sql" aria-labelledby="skill-tab-sql" hidden>
+          <div class="skill-panel-head">
+            <div class="skill-panel-kicker">SQL &amp; Databases &middot; Better Decisions</div>
+            <h3>Answer business questions directly from live data</h3>
+            <p>Stop waiting days for IT exports. Your analysts learn to join tables, aggregate revenue, and audit operational records in seconds.</p>
+          </div>
+          <div class="skill-metrics">
+            <div class="skill-metric"><strong>Self-Serve Queries</strong><span>Direct insights without IT bottlenecks</span></div>
+            <div class="skill-metric"><strong>100% Auditable</strong><span>Reusable scripts instead of ad-hoc edits</span></div>
+          </div>
+          <div class="skill-split-body">
+            <ul class="skill-deliverables">
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>Multi-table JOINs, CTEs, and window functions</span></li>
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>Customer retention, churn &amp; regional revenue queries</span></li>
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>Data quality checks that catch duplicates early</span></li>
+            </ul>
+            <div class="skill-preview">
+              <div class="skill-preview-label">Live Business Query</div>
+              <code><span class="kw">SELECT</span> region, <span class="fn">SUM</span>(amount) <span class="kw">AS</span> rev
+<span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> status = <span class="num">'completed'</span>
+<span class="kw">GROUP BY</span> region <span class="kw">ORDER BY</span> rev <span class="kw">DESC</span>;</code>
+            </div>
+          </div>
+          <div class="skill-panel-foot">
+            <span class="skill-panel-note">Works with PostgreSQL, MySQL, SQL Server &amp; BigQuery</span>
+            <a href="#contact" class="skill-panel-cta">Train your team on SQL &rarr;</a>
+          </div>
         </div>
-      </article>
+
+        <!-- 3. Python -->
+        <div class="skill-panel" role="tabpanel" id="skill-panel-python" aria-labelledby="skill-tab-python" hidden>
+          <div class="skill-panel-head">
+            <div class="skill-panel-kicker">Python for Analytics &middot; Scalable Automation</div>
+            <h3>Clean 500,000 rows in seconds, not spreadsheets</h3>
+            <p>Move beyond spreadsheet row limits with practical Python and pandas scripts that merge, validate, and export polished reports automatically.</p>
+          </div>
+          <div class="skill-metrics">
+            <div class="skill-metric"><strong>10x Faster</strong><span>Batch cleaning across dozens of files</span></div>
+            <div class="skill-metric"><strong>Zero Rework</strong><span>Run the same script every week or month</span></div>
+          </div>
+          <div class="skill-split-body">
+            <ul class="skill-deliverables">
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>Automated Excel &amp; CSV consolidation with pandas</span></li>
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>Clean anomaly detection and KPI trend summaries</span></li>
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>Beginner-friendly notebooks built on your real datasets</span></li>
+            </ul>
+            <div class="skill-preview">
+              <div class="skill-preview-label">Automated Cleaning Script</div>
+              <code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+df = pd.<span class="fn">read_excel</span>(<span class="num">"q2_sales.xlsx"</span>)
+summary = df.<span class="fn">groupby</span>(<span class="num">"branch"</span>)[<span class="num">"rev"</span>].<span class="fn">sum</span>()
+summary.<span class="fn">to_excel</span>(<span class="num">"exec_ready.xlsx"</span>)</code>
+            </div>
+          </div>
+          <div class="skill-panel-foot">
+            <span class="skill-panel-note">Designed for analysts transitioning from spreadsheets</span>
+            <a href="#contact" class="skill-panel-cta">Train your team on Python &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 4. Power BI -->
+        <div class="skill-panel" role="tabpanel" id="skill-panel-pbi" aria-labelledby="skill-tab-pbi" hidden>
+          <div class="skill-panel-head">
+            <div class="skill-panel-kicker">Power BI &amp; Dashboards &middot; Shared Data Language</div>
+            <h3>One live dashboard leadership actually uses</h3>
+            <p>Turn scattered spreadsheets into clean, interactive executive views so every department reads the same numbers and decisions move faster.</p>
+          </div>
+          <div class="skill-metrics">
+            <div class="skill-metric"><strong>Single Source</strong><span>Aligned KPIs across every department</span></div>
+            <div class="skill-metric"><strong>Live Drill-Down</strong><span>Filter by branch, product, or quarter</span></div>
+          </div>
+          <div class="skill-split-body">
+            <ul class="skill-deliverables">
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>Star-schema data modeling &amp; practical DAX measures</span></li>
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>Executive storytelling layouts built for clarity</span></li>
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>Scheduled cloud refresh &amp; secure team sharing</span></li>
+            </ul>
+            <div class="skill-preview">
+              <div class="skill-preview-label">Executive KPI Snapshot</div>
+              <div class="skill-bars" aria-hidden="true">
+                <div class="skill-bar" style="height:42%"></div>
+                <div class="skill-bar" style="height:58%"></div>
+                <div class="skill-bar" style="height:50%"></div>
+                <div class="skill-bar" style="height:74%"></div>
+                <div class="skill-bar" style="height:82%"></div>
+                <div class="skill-bar is-accent" style="height:100%"></div>
+              </div>
+              <code>Q2 Growth <span class="fn">+24.8%</span> &middot; On-Time <span class="num">96.4%</span></code>
+            </div>
+          </div>
+          <div class="skill-panel-foot">
+            <span class="skill-panel-note">Includes live capstone dashboard review with leadership</span>
+            <a href="#contact" class="skill-panel-cta">Train your team on Power BI &rarr;</a>
+          </div>
+        </div>
+
+        <!-- 5. AI for Operations -->
+        <div class="skill-panel" role="tabpanel" id="skill-panel-ai" aria-labelledby="skill-tab-ai" hidden>
+          <div class="skill-panel-head">
+            <div class="skill-panel-kicker">AI for Operations &middot; Measurable Return</div>
+            <h3>Practical AI workflows — safe, grounded &amp; repeatable</h3>
+            <p>Equip non-technical and technical teams alike to draft reports, summarize feedback, and accelerate analysis responsibly without leaking sensitive data.</p>
+          </div>
+          <div class="skill-metrics">
+            <div class="skill-metric"><strong>Hours Saved Weekly</strong><span>Faster briefs, SOPs &amp; analysis drafts</span></div>
+            <div class="skill-metric"><strong>Privacy-First</strong><span>Clear guardrails for company data</span></div>
+          </div>
+          <div class="skill-split-body">
+            <ul class="skill-deliverables">
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>Prompt frameworks for finance, ops, HR &amp; client teams</span></li>
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>AI-assisted formula writing, SQL debugging &amp; summaries</span></li>
+              <li><span class="skill-check" aria-hidden="true">&#10003;</span><span>Responsible AI governance &amp; human verification habits</span></li>
+            </ul>
+            <div class="skill-preview">
+              <div class="skill-preview-label">Responsible AI Workflow</div>
+              <div class="skill-flow">
+                <div class="skill-flow-node">Masked Data</div>
+                <span aria-hidden="true">&rarr;</span>
+                <div class="skill-flow-node">AI Brief</div>
+                <span aria-hidden="true">&rarr;</span>
+                <div class="skill-flow-node is-end">Human Check</div>
+              </div>
+              <code><span class="fn">Status:</span> 5x faster draft &middot; 100% verified</code>
+            </div>
+          </div>
+          <div class="skill-panel-foot">
+            <span class="skill-panel-note">Tailored to your organisation&rsquo;s tools and policies</span>
+            <a href="#contact" class="skill-panel-cta">Train your team on AI &rarr;</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -4538,6 +4958,35 @@ window.addEventListener('DOMContentLoaded', function () {
     galBtn.addEventListener('click', function () {
       var paused = galSec.classList.toggle('is-paused');
       galBtn.textContent = paused ? 'Play gallery' : 'Pause gallery';
+    });
+  }
+
+  // 3b. Interactive Skills Showcase tabs (#outcomes)
+  var skillTabs = Array.from(document.querySelectorAll('.skill-tab[role="tab"]'));
+  if (skillTabs.length) {
+    function activateSkill(tab, shouldFocus) {
+      skillTabs.forEach(function (t) {
+        var isActive = t === tab;
+        t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        t.tabIndex = isActive ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !isActive;
+      });
+      if (shouldFocus) tab.focus();
+    }
+    skillTabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () { activateSkill(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (idx + 1) % skillTabs.length;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (idx - 1 + skillTabs.length) % skillTabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = skillTabs.length - 1;
+        if (next !== null) {
+          e.preventDefault();
+          activateSkill(skillTabs[next], true);
+        }
+      });
     });
   }
 
