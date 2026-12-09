@@ -2352,10 +2352,12 @@
 
   /* ─── UNIFIED CONTACT + FOOTER (#contact) ──────────────── */
   footer.site-footer {
-    background: linear-gradient(155deg, #0e2d82 0%, #1b4ed8 55%, #2563eb 100%);
+    background:
+      radial-gradient(62% 55% at 85% 15%, rgba(27, 35, 230, 0.24) 0%, transparent 70%),
+      linear-gradient(160deg, #070e2e 0%, #0c194d 55%, #122469 100%);
     color: rgba(255,255,255,0.88);
     padding: clamp(64px, 7vw, 96px) clamp(20px, 5vw, 60px) 32px;
-    border-top: 1px solid rgba(255,255,255,0.16);
+    border-top: 1px solid rgba(255,255,255,0.12);
     overflow: hidden;
   }
   .footer-inner { max-width: var(--max-w); margin: 0 auto; }
