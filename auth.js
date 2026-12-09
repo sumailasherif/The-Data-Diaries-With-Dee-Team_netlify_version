@@ -39,17 +39,17 @@
 
   var css = '' +
     '.dd-gated body>*:not(#dd-gate):not(#dd-bar){display:none!important}' +
-    '#dd-gate{max-width:520px;margin:12vh auto;padding:32px;border:1px solid rgba(25,20,32,.2);border-radius:14px;background:#FBF8FA;color:#2E2733;font:17px/1.6 Inter,system-ui,sans-serif;text-align:center}' +
-    '#dd-gate h2{font:400 1.6rem Fraunces,Georgia,serif;color:#191420;margin:0 0 10px}' +
-    '.dd-btn{display:inline-block;border:0;border-radius:8px;background:#B0522F;color:#fff;padding:11px 20px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}' +
-    '.dd-btn.alt{background:transparent;color:#B0522F;border:1px solid #B0522F}' +
-    '#dd-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#191420;color:#F6F0F3;font:14px/1.4 Inter,system-ui,sans-serif;padding:10px 16px;box-shadow:0 -4px 20px rgba(0,0,0,.25)}' +
+    '#dd-gate{max-width:520px;margin:12vh auto;padding:32px;border:1px solid rgba(27,35,230,.18);border-radius:16px;background:#ffffff;color:#1e293b;font:16px/1.6 "Plus Jakarta Sans",Inter,system-ui,sans-serif;text-align:center;box-shadow:0 20px 50px -24px rgba(7,16,51,.25)}' +
+    '#dd-gate h2{font:800 1.55rem "Plus Jakarta Sans",Inter,system-ui,sans-serif;color:#071033;margin:0 0 10px}' +
+    '.dd-btn{display:inline-block;border:0;border-radius:10px;background:#1b23e6;color:#fff;padding:11px 20px;font:700 14.5px "Plus Jakarta Sans",Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}' +
+    '.dd-btn.alt{background:transparent;color:#1b23e6;border:1px solid #1b23e6}' +
+    '#dd-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#071033;color:#f1f5ff;font:14px/1.4 "Plus Jakarta Sans",Inter,system-ui,sans-serif;padding:10px 16px;box-shadow:0 -4px 20px rgba(4,10,30,.35);border-top:1px solid rgba(147,197,253,.18)}' +
     '#dd-bar .row{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}' +
-    '#dd-bar a{color:#E4906F}' +
-    '#dd-bar .dd-btn{padding:8px 14px;font-size:14px}' +
-    '#dd-bar textarea{width:100%;min-height:120px;margin-top:10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#100C13;color:#F6F0F3;padding:10px;font:15px/1.5 Inter,system-ui,sans-serif}' +
+    '#dd-bar a{color:#93c5fd}' +
+    '#dd-bar .dd-btn{padding:8px 14px;font-size:13.5px}' +
+    '#dd-bar textarea{width:100%;min-height:120px;margin-top:10px;border-radius:10px;border:1px solid rgba(147,197,253,.28);background:#0c173d;color:#f1f5ff;padding:10px;font:15px/1.5 "Plus Jakarta Sans",Inter,system-ui,sans-serif}' +
     '#dd-panel{max-width:860px;margin:0 auto;display:none}#dd-panel.open{display:block}' +
-    '.dd-pill{position:fixed;top:12px;right:12px;z-index:9999;background:#191420;color:#F6F0F3!important;border-radius:999px;padding:8px 14px;font:600 13px Inter,system-ui,sans-serif;text-decoration:none}';
+    '.dd-pill{position:fixed;top:12px;right:12px;z-index:9999;background:#071033;color:#f1f5ff!important;border:1px solid rgba(147,197,253,.25);border-radius:999px;padding:8px 14px;font:600 13px "Plus Jakarta Sans",Inter,system-ui,sans-serif;text-decoration:none}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   if (configured && gated) document.documentElement.classList.add('dd-gated');
   var buf = page && configured ? 1 : 0; void buf;
